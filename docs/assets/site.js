@@ -3,7 +3,7 @@ const words = JSON.parse(document.getElementById("words").textContent);
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const demo = document.getElementById("demo"), step = document.querySelector(".step");
 const glass = '<svg class="g" viewBox="0 0 24 30" aria-hidden="true"><path fill="currentColor" d="M2 0h20v3h-1.6c0 6-3 9-6.2 12 3.200 3 6.200 6 6.200 12H22v3H2v-3h1.600c0-6 3-9 6.200-12C6.600 12 3.600 9 3.600 3H2z"/></svg>';
-const colors = ["#FF3B4A", "#12C4B4", "#B08050"];
+const colors = ["#17161B", "#D6336C", "#4E5C70"];
 const fill = (text, values) => text.replace(/\{(\w)\}/g, (_, key) => values[key]);
 let used = 3, app = words.app[0], timer;
 
@@ -56,6 +56,16 @@ new IntersectionObserver(([entry], watch) => {
     count.textContent = (i + 1) * 10;
   }, still.matches ? 0 : 500 + i * 420));
 }, { threshold: 0.7 }).observe(hour);
+
+// The headline names the apps one after another. A screen reader hears only the first sentence.
+const title = document.querySelector("h1"), line = title.firstElementChild, first = line.innerHTML;
+const turns = JSON.parse(title.dataset.names).map((name) => `${name}<br>${title.dataset.waits}`).concat(first);
+let turn = 0;
+if (!still.matches) setInterval(() => {
+  if (document.hidden) return;
+  line.classList.add("out");
+  setTimeout(() => { line.innerHTML = turns[turn++ % turns.length]; line.classList.remove("out"); }, 320);
+}, 2600);
 
 const band = document.getElementById("color"), now = band.querySelector(".now b");
 band.querySelector(".sw").addEventListener("click", (event) => {
