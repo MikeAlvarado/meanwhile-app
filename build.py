@@ -2,6 +2,12 @@
 import html, json, math, pathlib, re, sys
 
 APP, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(__file__).parent / "docs"
+
+
+def stamp(name):
+    """A file of the site with a mark of its contents, so that a browser never pairs a new page with an old copy."""
+    import hashlib
+    return f"{name}?v={hashlib.sha256((OUT / 'assets' / name).read_bytes()).hexdigest()[:8]}"
 BASE = "https://mikealvarado.github.io/meanwhile-app"
 MAIL = "miguel_l06@hotmail.com"
 
@@ -73,6 +79,11 @@ def edge(color, under=None, seed=1.0):
     return f'<div class="edge">{back}<div class="w" style="color:{color}">{wave(seed, 40)}</div></div>'
 
 
+def lines(text):
+    """A heading whose lines come up one after another."""
+    return " ".join(f'<span class="ln"><span style="--n:{i}">{part}</span></span>' for i, part in enumerate(text.split("<br>")))
+
+
 def phone(image, alt, cls=""):
     return f'<figure class="phone {cls}"><img src="{{up}}assets/{image}.webp" width="603" height="1311" alt="{html.escape(alt)}" loading="lazy"></figure>'
 
@@ -85,7 +96,7 @@ def head(t, title, desc, path, depth):
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><meta name="theme-color" content="#2A1A8C">
 <link rel="canonical" href="{here}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="es" href="{es}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{BASE}/assets/og-{t['lang']}.png"><meta property="og:url" content="{here}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{depth}assets/icon.png"><link rel="apple-touch-icon" href="{depth}assets/icon.png"><link rel="stylesheet" href="{depth}assets/site.css"></head>"""
+<link rel="icon" href="{depth}assets/icon.png"><link rel="apple-touch-icon" href="{depth}assets/icon.png"><link rel="stylesheet" href="{depth}assets/{stamp('site.css')}"></head>"""
 
 
 def nav(t, depth, path):
@@ -99,27 +110,29 @@ def footer(t, depth, names_apps=False):
     note = f"<small>{t['owners']}</small>" if names_apps else ""
     home = f"{depth}{t['root']}"
     a = t["foot"]
-    return f"""<footer class="end" style="--s:#2A1A8C;--i:#fff">{edge('#2A1A8C', '#7A3BE8', 4.1)}<div class="in"><h2 class="wide">{t['end']}</h2><p class="pill">{t['soon']}</p>
-<ul><li><a href="{home}privacy/">{a[0]}</a></li><li><a href="{home}support/">{a[1]}</a></li><li><a href="{home}accessibility/">{a[2]}</a></li><li><a href="mailto:{MAIL}">{a[3]}</a></li></ul><small>{t['made']}</small>{note}</div></footer>"""
+    return f"""<footer class="end" style="--s:#2A1A8C;--i:#fff">{edge('#2A1A8C', '#7A3BE8', 4.1)}<div class="in"><h2 class="wide">{lines(t['end'])}</h2><p class="pill">{t['soon']}</p>
+<ul><li><a href="{home}privacy/">{a[0]}</a></li><li><a href="{home}support/">{a[1]}</a></li><li><a href="{home}accessibility/">{a[2]}</a></li><li><a href="mailto:{MAIL}">{a[3]}</a></li></ul><small>{t['made']}</small>{note}</div>
+<div class="shore" aria-hidden="true"><i></i><div class="w a">{wave(1.1, 44)}</div><div class="w b">{wave(2.6, 50)}</div><div class="w c">{wave(4.0, 42)}</div></div></footer>"""
 
 
 def landing(t):
     l = t["lang"]
     P = lambda i, a, c="": phone(f"{i}-{l}", a, c).replace("{up}", t["up"])
-    sw = "".join(f'<button type="button" style="--c:{s};--k:{i}" data-n="{html.escape(es if l == "es" else en)}" aria-pressed="{str(n == "lime").lower()}"><span class="sr">{html.escape(es if l == "es" else en)}</span></button>' for n, s, i, en, es in TINTS)
-    body = f"""<body>{nav(t, t['up'], '')}<main id="main">
-<section class="hero"><div class="in"><h1 class="wide" aria-label="{t['hero'].replace('<br>', ' ')}" data-names='{json.dumps(t['names'])}' data-waits="{t['waits']}"><span aria-hidden="true">{t['hero']}</span></h1><p class="lead">{t['lead']}</p><p class="pill">{t['soon']}</p></div>
+    sw = "".join(f'<button type="button" style="--c:{s};--k:{i};--j:{j}" data-n="{html.escape(es if l == "es" else en)}" aria-pressed="{str(n == "lime").lower()}"><span class="sr">{html.escape(es if l == "es" else en)}</span></button>' for j, (n, s, i, en, es) in enumerate(TINTS))
+    arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    body = f"""<body><script>document.documentElement.classList.add("js")</script><div class="prog" aria-hidden="true"></div>{nav(t, t['up'], '')}<main id="main">
+<section class="hero"><div class="in"><h1 class="wide" aria-label="{t['hero'].replace('<br>', ' ')}" data-names='{json.dumps(t['names'])}' data-waits="{t['waits']}"><span aria-hidden="true">{t['hero']}</span></h1><p class="lead">{t['lead']}</p><p class="pill">{t['soon']}</p></div><a class="cue" href="#set" aria-label="{t['drag']}"><span>{arrow}</span></a>
 <div class="sea" aria-hidden="true"><div class="sun"></div><div class="w a">{wave(.4, 44)}</div><div class="w b">{wave(1.7, 50)}</div><div class="w c">{wave(2.9, 46)}</div><div class="w d">{wave(4.4, 42)}</div></div></section>
-<section class="band left" style="--s:#FFC81F;--i:#3D2C00"><div class="in"><div class="say"><h2 class="wide">{t['set']}</h2><p>{t['setP']}</p></div>{P('limit', t['alt']['set'])}</div></section>
-<section class="band try" style="--s:#12C4B4;--i:#00302C">{edge('#12C4B4', '#7FE7C4', .8)}<div class="in"><div class="say"><h2 class="wide">{t['try_']}</h2><p>{t['tryP']}</p><p class="step" aria-live="polite"></p></div>
+<section class="band left" id="set" style="--s:#FFC81F;--i:#3D2C00"><div class="in"><div class="say"><h2 class="wide">{lines(t['set'])}</h2><p>{t['setP']}</p></div>{P('limit', t['alt']['set'])}</div></section>
+<section class="band try" style="--s:#12C4B4;--i:#00302C">{edge('#12C4B4', '#7FE7C4', .8)}<div class="in"><div class="say"><h2 class="wide">{lines(t['try_'])}</h2><p>{t['tryP']}</p><p class="step" aria-live="polite"></p></div>
 <div class="phone demo" id="demo"></div></div></section>
-<section class="band left" style="--s:#1F46F0;--i:#fff">{edge('#1F46F0', '#38B6FF', 2.2)}<div class="in"><div class="say"><h2 class="wide">{t['focus']}</h2><p>{t['focusP']}</p></div>{P('today', t['alt']['focus'])}</div></section>
-<section class="band day" style="--s:#FF7467;--i:#3D0600">{edge('#FF7467', '#FF93C9', 3.4)}<div class="in"><h2 class="wide">{t['day']}</h2><div class="hour" role="img" aria-label="60 / 60 min"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="count wide"><b>0</b> <span>{t['hour'][1]}</span></p><p>{t['dayP']}</p></div></section>
-<section class="band left" style="--s:#C9A6FF;--i:#2A0D5E">{edge('#C9A6FF', '#7A3BE8', 1.2)}<div class="in"><div class="say"><h2 class="wide">{t['hist']}</h2><p>{t['histP']}</p></div>{P('history', t['alt']['hist'])}</div></section>
-<section class="band color" id="color" style="--s:#B6E62E;--i:#263300"><div class="edge"><div class="w slow dim">{wave(2.7, 46)}</div><div class="w">{wave(.9, 40)}</div></div><div class="in"><h2 class="wide">{t['color']}</h2><p>{t['colorP']}</p><div class="sw">{sw}</div><p class="now">{t['colorNow']} <b class="wide" aria-live="polite">{'Lima' if l == 'es' else 'Lime'}</b></p></div></section>
-<section class="band all" style="--s:#FF8038;--i:#3D1500">{edge('#FF8038', '#FFC81F', 3.0)}<div class="in"><h2 class="wide">{t['all']}</h2><ul>{''.join(f'<li>{x}</li>' for x in t['allP'])}</ul></div></section>
-<section class="band priv" style="--s:#7FE7C4;--i:#00382A">{edge('#7FE7C4', '#3CCF74', .2)}<div class="in"><h2 class="wide">{t['priv']}</h2><p>{t['privP']}</p></div></section>
-</main>{footer(t, t['up'], True)}<script id="words" type="application/json">{json.dumps(dict(t['d'], steps=t['trySteps']), ensure_ascii=False)}</script><script src="{t['up']}assets/site.js" defer></script></body></html>"""
+<section class="band left" style="--s:#1F46F0;--i:#fff">{edge('#1F46F0', '#38B6FF', 2.2)}<div class="in"><div class="say"><h2 class="wide">{lines(t['focus'])}</h2><p>{t['focusP']}</p></div>{P('today', t['alt']['focus'])}</div></section>
+<section class="band day" style="--s:#FF7467;--i:#3D0600">{edge('#FF7467', '#FF93C9', 3.4)}<div class="in"><h2 class="wide">{lines(t['day'])}</h2><div class="hour" role="img" aria-label="60 / 60 min"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="count wide"><b>0</b> <span>{t['hour'][1]}</span></p><p>{t['dayP']}</p></div></section>
+<section class="band left" style="--s:#C9A6FF;--i:#2A0D5E">{edge('#C9A6FF', '#7A3BE8', 1.2)}<div class="in"><div class="say"><h2 class="wide">{lines(t['hist'])}</h2><p>{t['histP']}</p></div>{P('history', t['alt']['hist'])}</div></section>
+<section class="band color" id="color" style="--s:#B6E62E;--i:#263300"><div class="edge"><div class="w slow dim">{wave(2.7, 46)}</div><div class="w">{wave(.9, 40)}</div></div><div class="in"><div><h2 class="wide">{lines(t['color'])}</h2><p>{t['colorP']}</p><div class="sw">{sw}</div><p class="now">{t['colorNow']} <b class="wide" aria-live="polite">{'Lima' if l == 'es' else 'Lime'}</b></p></div>
+<div class="all"><h2 class="wide">{lines(t['all'])}</h2><ul>{''.join(f'<li style="--j:{j}">{x}</li>' for j, x in enumerate(t['allP']))}</ul></div></div></section>
+<section class="band priv" style="--s:#7FE7C4;--i:#00382A">{edge('#7FE7C4', '#3CCF74', .2)}<div class="in"><h2 class="wide">{lines(t['priv'])}</h2><p>{t['privP']}</p></div></section>
+</main>{footer(t, t['up'], True)}<script id="words" type="application/json">{json.dumps(dict(t['d'], steps=t['trySteps']), ensure_ascii=False)}</script><script src="{t['up']}assets/{stamp('site.js')}" defer></script></body></html>"""
     return head(t, t["title"], t["desc"], "", t["up"]) + body
 
 

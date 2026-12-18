@@ -76,3 +76,23 @@ band.querySelector(".sw").addEventListener("click", (event) => {
   band.style.setProperty("--i", button.style.getPropertyValue("--k"));
   now.textContent = button.dataset.n;
 });
+
+// What comes into view comes up, once. Things that arrive together follow one another.
+const targets = document.querySelectorAll("main h2, .end h2, .band p, .hour, .sw, .all, .phone, .end .pill, .end ul, .end small");
+if (still.matches || !("IntersectionObserver" in window)) targets.forEach((target) => target.classList.add("seen"));
+else {
+  const watch = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
+      entry.target.style.setProperty("--d", `${i * 90}ms`);
+      entry.target.classList.add("seen");
+      watch.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
+  targets.forEach((target) => watch.observe(target));
+}
+
+// What is far from the screen stands still. A phone then only moves the waves a person can see.
+if ("IntersectionObserver" in window) {
+  const rest = new IntersectionObserver((entries) => entries.forEach((entry) => entry.target.classList.toggle("far", !entry.isIntersecting)), { rootMargin: "60% 0px" });
+  document.querySelectorAll("main > section, footer").forEach((part) => rest.observe(part));
+}
