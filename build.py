@@ -23,11 +23,11 @@ T = {
   desc="Block the apps you choose while a Focus is on, and open them only a few times the rest of the day. For iPhone. No account, no ads, no connection.",
   hero="Your apps<br>can wait.", names=["TikTok", "Instagram", "X", "YouTube", "Reddit"], waits="can wait.", lead="Block them while a Focus is on. The rest of the day, open them only as many times as you decide.", soon="Coming soon to the App Store",
   skip="Skip to content", menu=("Privacy", "Support"), drag="Scroll",
-  day1=("The big change", "starts today"), row="days in a row",
-  caps=[("A band<br>for every day.", "Keep your own rules, and the land below the sun grows with you."), ("Under your<br>own sky.", "It dawns, shines and gets dark when it does outside. Even the moon is the one of tonight."),
-    ("No points.<br>No rankings.", "Only your days in a row, and new colors at 7, 30 and 100.")], rest=("Rest counts too.", "Two days off in a week do not break the row."),
+  day1=("The big change", "starts today"), row="days in a row", one="day in a row",
+  caps=[("Don’t let life<br>pass you by.", "The days go by anyway, with a phone in your hand or without it."), ("It’s not<br>“meanwhile.”<br>It’s your life.", "The hours on your phone are hours of it too.")], rest=("Rest counts too.", "Two days off in a week do not break the row."),
   play="Try it<br>right here.", playP="Today says what is blocked, and until when. Turn the Focus on, touch the sun, go to Profiles.", acts=dict(focus="Turn on Work", focusOff="Turn off Work", sun="Touch the sun", close="Close the sky", profiles="Go to Profiles", today="Back to Today"),
   m=dict(today="Today", profiles="Profiles", history="History", none="Nothing is blocked", work="Work", blocked="Blocked", limited="Limited", open="Open", ends="Ends when your Focus ends.", endBlock="End block", started="A Focus started this block", linked="Linked to a Focus", quiet="Quiet evening", opens="3 opens a day, 15 minutes each", of="{a} of {b}", back="Back tomorrow", days7="7 days", began="Started on December 7", live="Meanwhile on an iPhone. The buttons next to it change what it shows."),
+  f=dict(cancel="Cancel", save="Save", title="Set a limit", apps="Blocked apps", choose="Choose app", limit="Limit opens", times="Times a day", each="Each time", most="Daily maximum", none="None", hour="1 hr", min="10 min", mine="My apps", does="10 opens a day, 10 minutes each", at="At most 1 hour a day"),
   night="Closed<br>at night.", nightP="Choose the hours and the days. Drag the locks, as in the app. With a Focus too, either one is enough.", dial=dict(start="From", end="To", over="From {a} on Sunday to {b} on Friday", same="From {a} to {b}, Monday through Friday", h="{h} hr", m="{m} min", s="Start of the block", e="End of the block"),
   set="Pick an app.<br>Set a limit.", setP="How many times a day, how long each time, and on which days. That is all there is to it.",
   try_="Think before<br>you open.", tryP="A blocked app does not just say no. It asks. Try it: open an app on this iPhone.",
@@ -46,16 +46,16 @@ T = {
   d=dict(work="Work", app=["TikTok", "Instagram", "X"], use="Use open {n} of 20?", opened="Opened {k} times today. The last time was {m}.", before="25 minutes ago", now="a moment ago", notNow="Not now", want="I want to open it",
     one="This is one of your 20", cost="{l} will be left. It closes in 10 minutes.", go="Open for 10 minutes", isOpen="{a} is open", mins="10 minutes go by in a few seconds here.", up="Blocked by your daily limit",
     upP="You used 1 hour today. Back tomorrow.", ok="OK", again="Start again"),
-  alt=dict(set="The screen that sets a limit: three apps, 20 times a day, 10 minutes each time, 1 hour a day at most, on every day of the week.", cal="December with sixteen days kept in a row and one day of rest between them.")),
+  alt=dict(set="Somebody sets a limit: they pick TikTok, Instagram and YouTube, 10 times a day, 1 hour a day at most, and save it. It is in Profiles at once.", cal="December with sixteen days kept in a row and one day of rest between them.")),
  "es": dict(lang="es", other="en", otherName="English", root="es/", up="../", title="Meanwhile: Bloquea apps", tag="Tus apps pueden esperar.",
   desc="Bloquea las apps que elijas mientras un Enfoque está activado y ábrelas solo unas cuantas veces el resto del día. Para iPhone. Sin cuenta, sin anuncios y sin conexión.",
   hero="Tus apps<br>pueden esperar.", names=["TikTok", "Instagram", "X", "YouTube", "Reddit"], waits="puede esperar.", lead="Bloquéalas mientras un Enfoque está activado. El resto del día, ábrelas solo las veces que tú decidas.", soon="Muy pronto en la App Store",
   skip="Ir al contenido", menu=("Privacidad", "Soporte"), drag="Desliza",
-  day1=("Hoy empieza", "el gran cambio"), row="días seguidos",
-  caps=[("Una franja<br>por cada día.", "Cumple tus propias reglas y el paisaje debajo del sol crece contigo."), ("Bajo tu<br>propio cielo.", "Amanece, es de día y anochece a la hora de afuera. Hasta la luna es la de esta noche."),
-    ("Sin puntos<br>ni rankings.", "Solo tus días seguidos, y colores nuevos a los 7, a los 30 y a los 100.")], rest=("Descansar también cuenta.", "Dos días libres a la semana no rompen la fila."),
+  day1=("Hoy empieza", "el gran cambio"), row="días seguidos", one="día seguido",
+  caps=[("Que no se te<br>pase la vida.", "Los días pasan igual, con el teléfono en la mano o sin él."), ("No es<br>«mientras tanto».<br>Es tu vida.", "Las horas en el teléfono también son horas de tu vida.")], rest=("Descansar también cuenta.", "Dos días libres a la semana no rompen la fila."),
   play="Pruébala<br>aquí mismo.", playP="Hoy dice qué está bloqueado y hasta cuándo. Activa el Enfoque, toca el sol o ve a Perfiles.", acts=dict(focus="Activar Trabajo", focusOff="Desactivar Trabajo", sun="Tocar el sol", close="Cerrar el cielo", profiles="Ir a Perfiles", today="Volver a Hoy"),
   m=dict(today="Hoy", profiles="Perfiles", history="Historial", none="Nada bloqueado", work="Trabajo", blocked="Bloqueado", limited="Limitado", open="Abierto", ends="Termina cuando termine tu Enfoque.", endBlock="Terminar bloqueo", started="Un Enfoque inició este bloqueo", linked="Vinculado a un Enfoque", quiet="Noche tranquila", opens="3 aperturas al día de 15 minutos", of="{a} de {b}", back="Vuelve mañana", days7="7 días", began="Empezó el 7 de diciembre", live="Meanwhile en un iPhone. Los botones de al lado cambian lo que muestra."),
+  f=dict(cancel="Cancelar", save="Guardar", title="Poner límite", apps="Apps bloqueadas", choose="Elegir app", limit="Limitar aperturas", times="Veces al día", each="Cada vez", most="Máximo al día", none="Ninguno", hour="1 h", min="10 min", mine="Mis apps", does="10 aperturas al día de 10 minutos", at="Máximo 1 hora al día"),
   night="Cerradas<br>de noche.", nightP="Elige las horas y los días. Arrastra los candados, como en la app. Si también usas un Enfoque, basta con uno de los dos.", dial=dict(start="Desde", end="Hasta", over="De {a} del domingo a {b} del viernes", same="De {a} a {b}, de lunes a viernes", h="{h} h", m="{m} min", s="Inicio del bloqueo", e="Fin del bloqueo"),
   set="Elige una app.<br>Pon un límite.", setP="Cuántas veces al día, cuánto tiempo cada vez y en qué días. Eso es todo.",
   try_="Piensa antes<br>de abrir.", tryP="Una app bloqueada no solo dice que no. Te pregunta. Pruébalo: abre una app en este iPhone.",
@@ -74,7 +74,7 @@ T = {
   d=dict(work="Trabajo", app=["TikTok", "Instagram", "X"], use="¿Usar la {n} de 20?", opened="Hoy la has abierto {k} veces. La última fue {m}.", before="hace 25 minutos", now="hace un momento", notNow="Ahora no", want="Quiero abrirla",
     one="Esta es una de tus 20", cost="Después te quedarán {l}. Se cierra en 10 minutos.", go="Abrir por 10 minutos", isOpen="{a} está abierta", mins="Aquí 10 minutos pasan en unos segundos.", up="Bloqueado por tu límite diario",
     upP="Ya usaste 1 hora hoy. Vuelve mañana.", ok="OK", again="Empezar de nuevo"),
-  alt=dict(set="La pantalla para poner un límite: tres apps, 20 veces al día, 10 minutos cada vez y 1 hora al día como máximo, todos los días de la semana.", cal="Diciembre con dieciséis días cumplidos seguidos y un día de descanso entre ellos.")),
+  alt=dict(set="Alguien pone un límite: elige TikTok, Instagram y YouTube, 10 veces al día, 1 hora al día como máximo, y lo guarda. Aparece en Perfiles al momento.", cal="Diciembre con dieciséis días cumplidos seguidos y un día de descanso entre ellos.")),
 }
 
 
@@ -179,10 +179,6 @@ def lines(text):
     return " ".join(f'<span class="ln"><span style="--n:{i}">{part}</span></span>' for i, part in enumerate(text.split("<br>")))
 
 
-def phone(image, alt, cls=""):
-    return f'<figure class="phone {cls}"><img src="{{up}}assets/{image}.webp" width="603" height="1311" alt="{html.escape(alt)}" loading="lazy"></figure>'
-
-
 def head(t, title, desc, path, depth):
     other = T[t["other"]]
     here, there = f"{BASE}/{t['root']}{path}", f"{BASE}/{other['root']}{path}"
@@ -217,12 +213,29 @@ def live(t):
     circles = lambda n: '<u class="dots">' + "".join(f'<i{" class=on" if i < n else ""}></i>' for i in range(3)) + "</u>"
     of = m["of"].format(a=2, b=3)
     return f"""<div class="phone live" id="live" data-focus="off" data-face="today" data-open="no" role="img" aria-label="{html.escape(m['live'])}"><div class="scr"><div class="sc">
-{sky('small')}<div class="psun"><i></i><div><b class="wide">12</b><span>{t['row']}</span></div></div><div class="pland">{land(12)}<em style="--k:5">{m['days7']}</em><em style="--k:11">{m['began']}</em></div><div class="full"></div>
-<div class="g low"><div class="one"><h4 class="wide">{m['none']}</h4></div><div class="two"><h4 class="wide">{m['work']}</h4><p class="st">{ICON['lock']}{m['blocked']}</p><div class="whole"><p>{ICON['link']}{m['started']}</p><div class="apps s">{icons}</div></div><div class="now"><p>{m['ends']}</p><span class="btn">{m['endBlock']}</span><div class="apps">{icons}</div></div></div></div>
+{sky('small')}<div class="psun"><i></i><div><b class="wide">12</b><span>{t['row']}</span></div></div><div class="pland">{land(12)}<em style="--k:5">{m['days7']}</em><em style="--k:11">{m['began']}</em></div>
+<div class="g low"><div class="full"></div><div class="one"><h4 class="wide">{m['none']}</h4></div><div class="two"><h4 class="wide">{m['work']}</h4><p class="st">{ICON['lock']}{m['blocked']}</p><div class="whole"><p>{ICON['link']}{m['started']}</p><div class="apps s">{icons}</div></div><div class="now"><p>{m['ends']}</p><span class="btn">{m['endBlock']}</span><div class="apps">{icons}</div></div></div></div>
 <div class="bd quiet"><h4 class="wide m">{m['quiet']}</h4><p class="st">{ICON['glass']}{m['limited']}</p><div class="whole"><p>{m['opens']}</p><div class="apps s">{evening}</div></div><div class="now"><p class="rowl">{icon('TikTok')}TikTok<s>{of}</s>{circles(2)}</p><p class="rowl">{icon('Instagram')}Instagram<s>{m['back']}</s>{circles(0)}</p></div></div>
 <div class="bd idle"><h4 class="wide s">{m['work']}</h4><p class="st">{ICON['unlock']}{m['open']}</p><div class="whole"><p>{ICON['link']}{m['linked']}</p><div class="apps s">{icons}</div></div></div>
 <div class="g high">{week(t, 'kkkkkkt')}</div><div class="ttl"><b class="a">{m['today']}</b><b class="b">{m['profiles']}</b></div><div class="btns"><i>{ICON['plus']}</i><i class="gear">{ICON['gear']}</i></div><div class="clock">9:41</div><div class="isl"></div>
 <div class="tabs"><u></u><span>{ICON['sun']}{m['today']}</span><span>{ICON['stack']}{m['profiles']}</span><span>{ICON['month']}{m['history']}</span></div><div class="x">{ICON['cross']}</div></div></div></div>"""
+
+
+def setup(t):
+    """Somebody sets a limit on an iPhone, again and again. Without its animations it is the form, filled in."""
+    f, m = t["f"], t["m"]
+    apps = ("TikTok", "Instagram", "YouTube")
+    rows = "".join(f'<p style="--j:{j}">{icon(x)}{x}</p>' for j, x in enumerate(apps))
+    pick = '<svg class="pk" viewBox="0 0 12 18" aria-hidden="true"><path d="m2.5 6.5 3.5-4 3.5 4m0 5-3.5 4-3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    value = lambda before, after: f'<s><b class="was">{before}</b><b class="is">{after}</b>{pick}</s>'
+    return f"""<div class="phone cut" role="img" aria-label="{html.escape(t['alt']['set'])}"><div class="scr"><div class="sc setting"><div class="take">
+<div class="ttl"><b class="a">{m['profiles']}</b></div><div class="btns"><i>{ICON['plus']}</i></div>
+<div class="bd mine"><h4 class="wide">{f['mine']}</h4><p class="st">{ICON['glass']}{m['limited']}</p><p>{f['does']}</p><p>{f['at']}</p><div class="apps s">{"".join(icon(x) for x in apps)}</div></div>
+<div class="bd calm"><h4 class="wide m">{m['quiet']}</h4><p class="st">{ICON['glass']}{m['limited']}</p><p>{m['opens']}</p><div class="apps s">{icon("X")}{icon("Reddit")}</div></div>
+<i class="dim"></i><div class="form"><div class="bar1"><span>{f['cancel']}</span><b>{f['title']}</b><span class="sv">{f['save']}</span></div>
+<div class="pickd"><h5>{f['apps']}{ICON['plus']}</h5><small>{f['choose']}</small><div class="chosen">{rows}</div></div>
+<div class="opts"><p>{f['limit']}<u class="sw1"></u></p><p>{f['times']}{value(20, 10)}</p><p>{f['each']}<s><b>{f['min']}</b>{pick}</s></p><p>{f['most']}{value(f['none'], f['hour'])}</p></div></div></div>
+<div class="clock">9:41</div><div class="isl"></div><i class="tip"></i></div></div></div>"""
 
 
 def calendar(t):
@@ -254,29 +267,33 @@ def dial(t):
 <p class="len wide" id="len"></p><p class="sen" id="sen" aria-live="polite"></p></div>"""
 
 
-def landing(t):
+def everyone(t):
+    """The sixteen colors to try, and who the app works for. It goes at the end of the accessibility page."""
     l = t["lang"]
     sw = "".join(f'<button type="button" style="--c:{s};--k:{i};--j:{j}" data-n="{html.escape(es if l == "es" else en)}" aria-pressed="{str(n == "lime").lower()}"><span class="sr">{html.escape(es if l == "es" else en)}</span></button>' for j, (n, s, i, en, es) in enumerate(TINTS))
+    return f"""<section class="band color" id="color" style="--s:#B6E62E;--i:#263300"><div class="in two-up"><div><h2 class="wide">{t['color']}</h2><p>{t['colorP']}</p><div class="sw">{sw}</div><p class="now">{t['colorNow']} <b class="wide" aria-live="polite">{'Lima' if l == 'es' else 'Lime'}</b></p></div>
+<div class="all"><h2 class="wide">{t['all']}</h2><ul>{''.join(f'<li>{x}</li>' for x in t['allP'])}</ul></div></div></section>"""
+
+
+def landing(t):
+    l = t["lang"]
     caps = "".join(f'<li class="cap c{n}"><h2 class="wide">{h}</h2><p>{p}</p></li>' for n, (h, p) in enumerate(t["caps"], 1))
     acts = t["acts"]
     words = dict(t["d"], steps=t["trySteps"], acts=acts, dial=t["dial"], lang="es-MX" if l == "es" else "en-US")
-    limit = f'<figure class="phone"><img src="{t["up"]}assets/{stamp(f"limit-{l}.webp")}" width="603" height="1311" alt="{html.escape(t["alt"]["set"])}" loading="lazy" decoding="async"><div class="rows" aria-hidden="true">{"".join(f"<p>{icon(x)}{x}</p>" for x in ("TikTok", "Instagram", "YouTube"))}</div></figure>'
     body = f"""<body class="home"><script>document.documentElement.classList.add("js")</script>{sprite()}{nav(t, t['up'], '')}<main id="main">
 <section class="scene" id="top"><div class="stage">{sky('big')}
-<div class="orb sunny" aria-hidden="true"><i></i><p class="first wide">{t['day1'][0]}<br>{t['day1'][1]}</p><p class="many"><b class="wide"></b><span>{t['row']}</span></p></div><div class="orb moony" aria-hidden="true"><i class="moon"></i><p class="many"><b class="wide"></b><span>{t['row']}</span></p></div>
-<div class="land" aria-hidden="true">{land(10)}</div>
+<div class="orb sunny" aria-hidden="true"><i></i><p class="first wide">{t['day1'][0]}<br>{t['day1'][1]}</p><p class="many" data-one="{t['one']}" data-row="{t['row']}"><b class="wide"></b><span>{t['one']}</span></p></div><div class="orb moony" aria-hidden="true"><i class="moon"></i><p class="many"><b class="wide"></b><span>{t['row']}</span></p></div>
+<div class="land" aria-hidden="true">{land(7)}</div>
 <div class="hero in"><h1 class="wide" aria-label="{t['hero'].replace('<br>', ' ')}" data-names='{json.dumps(t['names'])}' data-waits="{t['waits']}"><span aria-hidden="true">{t['hero']}</span></h1><p class="lead">{t['lead']}</p><p class="pill">{t['soon']}</p></div>
-<ol class="caps in">{caps}</ol><a class="cue" href="#play" aria-label="{t['drag']}">{ICON['arrow']}</a>
+<ol class="caps in">{caps}</ol><a class="cue" href="#set" aria-label="{t['drag']}">{ICON['arrow']}</a>
 <div class="sheet up">{DROP}{week(t, 'kkrkkkt')}</div><div class="sheet down">{DROP}<div class="cap c4"><h2 class="wide">{t['rest'][0]}</h2><p>{t['rest'][1]}</p></div></div></div></section>
-<section class="band play" id="play" data-focus="off"><div class="blue"></div><div class="in two-up"><div class="say"><h2 class="wide">{lines(t['play'])}</h2><p>{t['playP']}</p><div class="acts"><button type="button" data-act="focus" aria-pressed="false">{ICON['lock']}<span>{acts['focus']}</span></button><button type="button" data-act="sun">{ICON['sun']}<span>{acts['sun']}</span></button><button type="button" data-act="face">{ICON['stack']}<span>{acts['profiles']}</span></button></div></div>{live(t)}</div></section>
-<section class="band try" style="--s:#12C4B4;--i:#00302C"><div class="in two-up"><div class="say"><h2 class="wide">{lines(t['try_'])}</h2><p>{t['tryP']}</p><p class="step" aria-live="polite"></p></div><div class="phone demo" id="demo"></div></div></section>
-<section class="band" style="--s:#FFC81F;--i:#3D2C00"><div class="in two-up"><div class="say"><h2 class="wide">{lines(t['set'])}</h2><p>{t['setP']}</p></div>{limit}</div></section>
+<section class="band setup" id="set" style="--s:#FFC81F;--i:#3D2C00"><div class="in two-up"><div class="say"><h2 class="wide">{lines(t['set'])}</h2><p>{t['setP']}</p></div>{setup(t)}</div></section>
 <section class="band hours" style="--s:#0E1136;--i:#F4EFDC"><i class="stars"></i><div class="in two-up"><div class="say"><h2 class="wide">{lines(t['night'])}</h2><p>{t['nightP']}</p></div>{dial(t)}</div></section>
+<section class="band try" style="--s:#12C4B4;--i:#00302C"><div class="in two-up"><div class="say"><h2 class="wide">{lines(t['try_'])}</h2><p>{t['tryP']}</p><p class="step" aria-live="polite"></p></div><div class="phone demo" id="demo"></div></div></section>
 <section class="band day" style="--s:#FF7467;--i:#3D0600"><div class="in"><h2 class="wide">{lines(t['day'])}</h2><div class="hour" role="img" aria-label="60 / 60 min"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="count wide"><b>0</b> <span>{t['hour'][1]}</span></p><p>{t['dayP']}</p></div></section>
 <section class="band" style="--s:#C9A6FF;--i:#2A0D5E"><div class="in two-up"><div class="say"><h2 class="wide">{lines(t['hist'])}</h2><p>{t['histP']}</p></div>{calendar(t)}</div></section>
-<section class="band color" id="color" style="--s:#B6E62E;--i:#263300"><div class="in two-up"><div><h2 class="wide">{lines(t['color'])}</h2><p>{t['colorP']}</p><div class="sw">{sw}</div><p class="now">{t['colorNow']} <b class="wide" aria-live="polite">{'Lima' if l == 'es' else 'Lime'}</b></p></div>
-<div class="all"><h2 class="wide">{lines(t['all'])}</h2><ul>{''.join(f'<li style="--j:{j}">{x}</li>' for j, x in enumerate(t['allP']))}</ul></div></div></section>
 <section class="band priv" style="--s:#7FE7C4;--i:#00382A"><div class="in"><h2 class="wide">{lines(t['priv'])}</h2><p>{t['privP']}</p></div></section>
+<section class="band play" id="play" data-focus="off"><div class="blue"></div><div class="in two-up"><div class="say"><h2 class="wide">{lines(t['play'])}</h2><p>{t['playP']}</p><div class="acts"><button type="button" data-act="focus" aria-pressed="false">{ICON['lock']}<span>{acts['focus']}</span></button><button type="button" data-act="sun">{ICON['sun']}<span>{acts['sun']}</span></button><button type="button" data-act="face">{ICON['stack']}<span>{acts['profiles']}</span></button></div></div>{live(t)}</div></section>
 </main>{footer(t, t['up'], True)}<script id="words" type="application/json">{json.dumps(words, ensure_ascii=False)}</script><script src="{t['up']}assets/{stamp('site.js')}" defer></script></body></html>"""
     return head(t, t["title"], t["desc"], "", t["up"]) + body
 
@@ -309,8 +326,11 @@ def page(t, path, text, color):
     title = re.match(r"# (.*)", text.strip())
     name = title[1] if title else path
     body = markdown(text)
+    extra, script = "", ""
+    if path == "accessibility":
+        extra, script = everyone(t), f'<script src="{depth}assets/{stamp("colors.js")}" defer></script>'
     return head(t, f"{name} | Meanwhile" if "Meanwhile" not in name else name, t["desc"], path + "/", depth) + f"""<body class="doc">{nav(t, depth, path + '/')}
-<main id="main"><div class="top" aria-hidden="true">{sky('small')}<i class="disc"></i><div class="land">{land(3)}</div></div><article>{body}</article></main>{footer(t, depth)}</body></html>"""
+<main id="main"><div class="top" aria-hidden="true">{sky('small')}<i class="disc"></i><div class="land">{land(3)}</div></div><article>{body}</article>{extra}</main>{footer(t, depth)}{script}</body></html>"""
 
 
 def main():
