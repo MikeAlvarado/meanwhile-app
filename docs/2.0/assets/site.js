@@ -217,7 +217,7 @@ new IntersectionObserver(([entry], watch) => {
 
 // The headline names the apps one after another. A screen reader hears only the first sentence.
 const title = $("h1"), line = title.firstElementChild, first = line.innerHTML;
-const turns = JSON.parse(title.dataset.names).map((app) => `${icon(app, "name")}${app}<br>${title.dataset.waits}`).concat(first);
+const turns = JSON.parse(title.dataset.names).map((app) => `${app}<br>${title.dataset.waits}`).concat(first);
 let at = 0;
 if (!still.matches) setInterval(() => {
   if (document.hidden || scrollY > innerHeight) return;
