@@ -271,7 +271,7 @@ if ("IntersectionObserver" in window) {
   const parts = [scene].concat(bands, $(".end"));
   const cover = new IntersectionObserver((entries) => entries.forEach((entry) => {
     const before = parts[parts.indexOf(entry.target) - 1];
-    before?.classList.toggle("covered", entry.boundingClientRect.top <= 0);
+    before.classList.toggle("covered", entry.isIntersecting || entry.boundingClientRect.top < 0);
   }), { rootMargin: "0px 0px -99.9% 0px" });
   parts.slice(1).forEach((part) => cover.observe(part));
 }
