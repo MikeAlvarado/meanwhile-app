@@ -1,0 +1,51 @@
+/* Six opens of ten minutes fill the hour. */
+.hour-dots {
+  --gap: clamp(.4rem, 1.6vw, 1.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  width: 100%;
+  max-width: min(100%, 125svh);
+  margin: clamp(1.4rem, 5svh, 4rem) auto clamp(1rem, 2.6svh, 1.6rem);
+}
+.hour-dots span {
+  position: relative;
+  flex: 0 0 calc((100% - 5 * var(--gap)) / 6 - .1px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: clamp(3px, .7vw, 10px) solid;
+  overflow: hidden;
+}
+.hour-dots span::after {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform .7s var(--pop);
+}
+.hour-dots .is-full::after, html:not(.js) .hour-dots span::after {
+  transform: none;
+}
+.hour .hour-count {
+  font-size: clamp(1.4rem, min(4vw, 6.4svh), 3.4rem);
+  margin-bottom: clamp(.7rem, 2.4svh, 1.6rem);
+  max-width: none;
+}
+@media (max-width: 820px) {
+  .hour-dots {
+    --gap: .7rem;
+    max-width: min(19rem, 38svh);
+  }
+  .hour-dots span {
+    flex-basis: calc((100% - 2 * var(--gap)) / 3 - .1px);
+  }
+}
+@media (forced-colors: active) {
+  .hour-dots span::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

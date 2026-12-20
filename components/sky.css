@@ -1,0 +1,84 @@
+/* The sky of the app: two colors, clouds that drift, stars. Each time of the day lies over the one before. */
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sky-dawn {
+  background: linear-gradient(#FFD9C2 10%, #FFF3D9 60%);
+}
+.sky-day {
+  background: linear-gradient(#A9DCFF 10%, #E6F6FF 60%);
+}
+.sky-night {
+  background: linear-gradient(var(--night) 10%, var(--dusk) 60%);
+}
+.cloud {
+  --from: -14rem;
+  --to: 104vw;
+  position: absolute;
+  left: 0;
+  width: clamp(7rem, 13vw, 13rem);
+  opacity: .85;
+  animation: drift var(--t, 90s) linear var(--wait, 0s) infinite;
+  will-change: transform;
+}
+.cloud-a {
+  top: 24%;
+  --t: 95s;
+  --wait: -12s;
+}
+.cloud-b {
+  top: 40%;
+  scale: .8;
+  --t: 130s;
+  --wait: -96s;
+}
+.cloud-c {
+  top: 13%;
+  scale: .62;
+  --t: 112s;
+  --wait: -58s;
+}
+@keyframes drift {
+  from {
+    transform: translateX(var(--from));
+  }
+  to {
+    transform: translateX(var(--to));
+  }
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: twinkle 5s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 12% 12%, #fff 1px, #fff0 1.6px), radial-gradient(circle at 71% 7%, #fffc 1px, #fff0 1.6px), radial-gradient(circle at 96% 31%, #fff 1.3px, #fff0 2px), radial-gradient(circle at 3% 36%, #fffb 1px, #fff0 1.6px), radial-gradient(circle at 52% 5%, #fff9 1px, #fff0 1.6px), radial-gradient(circle at 2% 57%, #fffc 1.2px, #fff0 1.8px), radial-gradient(circle at 97% 65%, #fff9 1px, #fff0 1.6px), radial-gradient(circle at 24% 4%, #fffc 1px, #fff0 1.6px);
+}
+.sky .stars {
+  z-index: auto;
+}
+/* Many of them, each one a shadow of the same point. */
+.stars.is-scattered {
+  inset: 0 auto auto 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: none;
+}
+@keyframes twinkle {
+  from {
+    opacity: .55;
+  }
+}
+.moon {
+  border-radius: 50%;
+  background: var(--cream);
+  overflow: hidden;
+}
+.moon svg {
+  width: 100%;
+  height: 100%;
+  color: #1A1A45;
+  opacity: .13;
+}

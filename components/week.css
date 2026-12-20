@@ -1,0 +1,40 @@
+/* Seven days melted together. */
+.week {
+  position: relative;
+}
+.week-names {
+  display: flex;
+  text-align: center;
+  font-size: clamp(.85rem, 1.2vw, 1.05rem);
+  margin-bottom: .55em;
+  font-weight: 600;
+}
+.week-names span {
+  flex: 1;
+  opacity: .8;
+}
+.week-names span:last-child {
+  opacity: 1;
+  font-weight: 800;
+}
+.week-days {
+  position: relative;
+}
+.week-days>svg {
+  width: 100%;
+  fill: var(--kept);
+}
+.week-checks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: var(--kept-ink);
+}
+.week-checks span {
+  flex: 1;
+}
+.week-checks svg {
+  width: 31%;
+  margin-inline: auto;
+}

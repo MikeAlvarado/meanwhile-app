@@ -1,0 +1,544 @@
+/* The band takes the color of the app: white, or blue when the Focus is on. */
+.play {
+  background: var(--paper);
+  color: var(--black);
+  transition: color .5s ease;
+}
+.play[data-focus=on] {
+  background: var(--blue);
+  color: #fff;
+  transition: color .5s ease, background-color 0s .7s;
+}
+.play-blue {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blue);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.play[data-focus=on] .play-blue {
+  opacity: 1;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-top: 2rem;
+}
+.acts button {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  border: 0;
+  border-radius: 99px;
+  padding: .95rem 1.3rem;
+  font-size: min(1em, max(1rem, 1.45vw));
+  font-weight: 700;
+  background: rgb(127 127 150/.18);
+  transition: scale .16s ease-out, background-color .5s, color .5s;
+}
+.acts button:active {
+  scale: .96;
+}
+.acts svg {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.play[data-focus=on] .acts button {
+  background: rgb(255 255 255/.2);
+}
+.play .acts button:first-child {
+  background: var(--blue);
+  color: #fff;
+}
+.play[data-focus=on] .acts button:first-child {
+  background: #fff;
+  color: var(--blue);
+}
+
+/* The app. Every change is a movement or a fade, with the same spring. */
+.play-phone {
+  --spring: var(--time) var(--smooth);
+}
+.play-phone .sky {
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+.screen:not([data-sky]) .sky-day,
+.screen[data-sky=day] .sky-day,
+.screen[data-sky=dawn] .sky-dawn,
+.screen[data-sky=night] .sky-night,
+.screen:not([data-sky=night]) .sky-clouds {
+  opacity: 1;
+}
+.play-phone .cloud {
+  --from: -30cqw;
+  --to: 104cqw;
+  width: calc(108 * var(--u));
+}
+.phone-sun {
+  position: absolute;
+  left: calc((99 + var(--c) * .36) * var(--u));
+  top: calc((213 - var(--c) * .14) * var(--u));
+  width: calc((204 - var(--c) * .72) * var(--u));
+  height: calc((204 - var(--c) * .72) * var(--u));
+  border-radius: 50%;
+  background: var(--sun);
+  color: #3D2C00;
+  cursor: pointer;
+  transition: transform var(--spring), opacity .5s ease;
+  will-change: transform;
+}
+.phone-sun-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding-bottom: calc(14 * var(--u));
+  font-size: calc((96 - var(--c) * .36) * var(--u));
+}
+.phone-sun-text .display {
+  line-height: .98;
+}
+.phone-sun-name {
+  font-size: calc((18.5 - var(--c) * .055) * var(--u));
+  font-weight: 650;
+}
+.screen[data-sky=night] .phone-sun {
+  background: var(--cream);
+  color: #1A1A45;
+}
+.phone-land {
+  --high: calc(34 * var(--u));
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform var(--spring), opacity .5s ease;
+}
+.phone-land .layer {
+  top: 0;
+  transform: translateY(calc((400 - var(--c) + var(--k) * 25.8) * var(--u)));
+  transition: transform var(--spring);
+  will-change: transform;
+}
+.phone-land .layer::after {
+  height: calc(60 * var(--u));
+}
+.phone-land .layer:nth-of-type(12)::after {
+  height: 60cqh;
+}
+.screen .phone-land-note {
+  position: absolute;
+  left: calc(24 * var(--u));
+  top: 0;
+  margin: 0;
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(calc((335 - var(--c) * .3 + var(--k) * (46 - var(--c) * .065)) * var(--u)));
+  transition: opacity .3s;
+}
+/* Two sheets of glass: clear at the edge and full inside. */
+.sheet {
+  position: absolute;
+  inset-inline: calc(-2 * var(--u));
+  border-radius: calc(46 * var(--u));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255/.5);
+  transition: transform var(--spring), background-color .5s, box-shadow .5s;
+  will-change: transform;
+}
+.sheet::before, .sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgb(242 242 247/.72), var(--paper) 6%, var(--paper) 94%, rgb(242 242 247/.72));
+}
+.sheet::after {
+  background: linear-gradient(90deg, rgb(31 70 240/.72), var(--blue) 6%, var(--blue) 94%, rgb(31 70 240/.72));
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.sheet>* {
+  z-index: 1;
+}
+.sheet-high {
+  top: calc(-500 * var(--u));
+  height: calc(696 * var(--u));
+  transition: transform var(--spring), background-color .5s, box-shadow .5s, opacity .1s;
+}
+.sheet-low {
+  top: calc((489 - var(--c)) * var(--u));
+  height: calc(1100 * var(--u));
+}
+.sheet-high .week {
+  position: absolute;
+  inset: auto calc(22 * var(--u)) calc(22 * var(--u));
+  transition: opacity .35s ease;
+}
+.sheet-high .week-names {
+  font-size: calc(13 * var(--u));
+  transition: color .5s;
+}
+/* Once they are one, nothing is left of their edges or of the sky at their corners. */
+.sheet-cover {
+  position: absolute;
+  inset: calc(-500 * var(--u)) 0 0;
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s, background-color .5s;
+}
+.sheet-free, .sheet-busy {
+  position: absolute;
+  inset: calc(40 * var(--u)) calc(26 * var(--u)) auto;
+  transition: opacity .3s ease;
+}
+.sheet-busy {
+  opacity: 0;
+  color: #fff;
+}
+.sheet-free .card-name {
+  font-size: calc(40 * var(--u));
+}
+:lang(en) .sheet-free .card-name {
+  font-size: calc(33 * var(--u));
+}
+.phone-title span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: opacity .2s ease .12s;
+}
+.play-phone .phone-title-profiles {
+  opacity: 0;
+}
+.phone-settings {
+  transition: opacity .3s, margin .5s var(--smooth);
+}
+.phone-action {
+  display: inline-block;
+  margin-top: calc(14 * var(--u));
+  background: #fff;
+  color: var(--blue);
+  font-weight: 650;
+  border-radius: 99px;
+  padding: calc(14 * var(--u)) calc(20 * var(--u));
+  cursor: pointer;
+}
+.card-now .app-icons .app-icon {
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+}
+.play-phone .card {
+  transition: transform var(--spring), opacity .4s;
+}
+.card-now, .card-all {
+  transition: opacity .28s ease;
+}
+.card-all {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.card-all .symbol {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+.card-quiet {
+  --y: calc(587 - var(--c));
+  background: #C9A6FF;
+  color: #2A0D5E;
+}
+.card-idle {
+  --y: calc(800 - var(--c));
+  background: #DDE3FD;
+  color: #132B95;
+}
+.card-idle>.status {
+  position: absolute;
+  right: calc(24 * var(--u));
+  top: calc(18 * var(--u));
+}
+.screen .app-row {
+  gap: calc(10 * var(--u));
+  margin-top: calc(9 * var(--u));
+  padding-top: calc(13 * var(--u));
+  border-top: 1px solid rgb(42 13 94/.16);
+}
+.app-row-value {
+  margin-left: auto;
+}
+.dots {
+  display: flex;
+  gap: calc(4 * var(--u));
+}
+.dot {
+  width: calc(19 * var(--u));
+  height: calc(19 * var(--u));
+  border-radius: 50%;
+  border: 2px solid;
+}
+.dot.is-on {
+  background: currentColor;
+}
+.phone-tabs {
+  position: absolute;
+  inset: auto calc(64 * var(--u)) calc(21 * var(--u));
+  height: calc(62 * var(--u));
+  border-radius: 99px;
+  display: flex;
+  background: rgb(255 255 255/.55);
+  backdrop-filter: blur(12px) saturate(1.8);
+  -webkit-backdrop-filter: blur(12px) saturate(1.8);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255/.55), 0 4px 18px rgb(0 0 0/.1);
+  transition: transform var(--spring), opacity .3s;
+}
+.phone-tabs-mark {
+  position: absolute;
+  inset: calc(4 * var(--u)) auto calc(4 * var(--u)) calc(4 * var(--u));
+  width: calc(88.7 * var(--u));
+  border-radius: 99px;
+  background: rgb(0 0 0/.1);
+  transition: transform .7s var(--smooth);
+}
+.phone-tab {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(2 * var(--u));
+  font-size: calc(10.5 * var(--u));
+  font-weight: 650;
+  color: var(--black);
+  cursor: pointer;
+}
+.phone-tab svg {
+  width: calc(27 * var(--u));
+  height: calc(25 * var(--u));
+}
+.phone-close {
+  position: absolute;
+  top: calc(62 * var(--u));
+  right: calc(16 * var(--u));
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255 255 255/.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+  cursor: pointer;
+}
+.phone-close svg {
+  width: calc(25 * var(--u));
+}
+
+/* With the Focus on, the glass takes the color of the profile. */
+.play-phone[data-focus=on] .sheet::after {
+  opacity: 1;
+}
+.play-phone[data-focus=on] .sheet-cover {
+  background: var(--blue);
+}
+.play-phone[data-focus=on] :is(.phone-title,.phone-clock,.phone-buttons,.sheet-high .week-names) {
+  color: #fff;
+}
+.play-phone[data-focus=on] .phone-buttons {
+  background: rgb(255 255 255/.18);
+}
+.play-phone[data-focus=on] .sheet-free {
+  opacity: 0;
+}
+.play-phone[data-focus=on] .sheet-busy {
+  opacity: 1;
+  transition-delay: .14s;
+}
+.play-phone[data-focus=on] .card-quiet {
+  --y: calc(820 - var(--c));
+}
+.play-phone[data-focus=on] .card-idle {
+  --y: 1010;
+}
+.play-phone.is-swelling .sheet-high {
+  animation: swell-down .9s var(--smooth);
+}
+.play-phone.is-swelling .sheet-low {
+  animation: swell-up .9s var(--smooth);
+}
+@keyframes swell-down {
+  30% {
+    translate: 0 calc(9 * var(--u));
+  }
+}
+@keyframes swell-up {
+  30% {
+    translate: 0 calc(-9 * var(--u));
+  }
+}
+
+/* Profiles: the week and the sky go up, the sheets are one, and every band says all it does. */
+.play-phone[data-face=profiles] .sheet-high {
+  transform: translateY(calc(-66 * var(--u)));
+  opacity: 0;
+  transition: transform var(--spring), background-color .5s, box-shadow .5s, opacity .2s .5s;
+}
+.play-phone[data-face=profiles] .sheet-high .week {
+  opacity: 0;
+}
+.play-phone[data-face=profiles] .sheet-low {
+  transform: translateY(calc((var(--c) - 376) * var(--u)));
+}
+.play-phone[data-face=profiles] .sheet {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px #fff0;
+}
+.play-phone[data-face=profiles][data-focus=on] .sheet {
+  background: var(--blue);
+}
+.play-phone[data-face=profiles] .sheet-cover {
+  opacity: 1;
+  transition: opacity .25s .34s, background-color .5s;
+}
+.play-phone[data-face=profiles] .phone-sun {
+  transform: translateY(calc(-64 * var(--u)));
+  opacity: 0;
+}
+.play-phone[data-face=profiles] .phone-land {
+  transform: translateY(calc(-96 * var(--u)));
+  opacity: 0;
+}
+.play-phone[data-face=profiles] .card-now {
+  opacity: 0;
+  transition-duration: .14s;
+}
+.play-phone[data-face=profiles] .card-all {
+  opacity: 1;
+  transition-delay: .2s;
+}
+.play-phone[data-face=profiles] .sheet-free {
+  opacity: 0;
+}
+.play-phone[data-face=profiles] .phone-title-today {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.play-phone[data-face=profiles] .phone-title-profiles {
+  opacity: 1;
+}
+.play-phone[data-face=profiles] .phone-settings {
+  opacity: 0;
+  margin-left: calc(-51 * var(--u));
+}
+.play-phone[data-face=profiles] .phone-tabs-mark {
+  transform: translateX(100%);
+}
+.play-phone[data-face=profiles] .card-quiet {
+  --y: 128;
+}
+.play-phone[data-face=profiles] .card-idle {
+  --y: 300;
+}
+.play-phone[data-face=profiles][data-focus=on] .card-quiet {
+  --y: 326;
+}
+.play-phone[data-face=profiles][data-focus=on] .card-idle {
+  --y: 1010;
+}
+
+/* The sun opens the land: the sheets move away, and there is a band for each day. */
+.play-phone[data-open=yes] .sheet-high {
+  transform: translateY(calc(-260 * var(--u)));
+}
+.play-phone[data-open=yes] .sheet-low {
+  transform: translateY(calc(480 * var(--u)));
+}
+.play-phone[data-open=yes] .card.card {
+  --y: 1080;
+}
+.play-phone[data-open=yes] .phone-sun {
+  transform: translateY(calc((var(--c) * .3 - 117) * var(--u))) scale(1.1);
+}
+.play-phone[data-open=yes] .phone-land .layer {
+  transform: translateY(calc((323 - var(--c) * .3 + var(--k) * (46 - var(--c) * .065)) * var(--u)));
+}
+.play-phone[data-open=yes] .phone-land .layer:not(:nth-of-type(12))::after {
+  height: calc(70 * var(--u));
+}
+.play-phone[data-open=yes] .phone-land-note {
+  opacity: 1;
+  transition-delay: .35s;
+}
+.play-phone[data-open=yes] :is(.phone-title,.phone-buttons) {
+  opacity: 0;
+}
+.play-phone[data-open=yes] .phone-tabs {
+  transform: translateY(calc(120 * var(--u)));
+  opacity: 0;
+}
+.play-phone[data-open=yes] .phone-close {
+  opacity: 1;
+  pointer-events: auto;
+}
+.play-phone[data-open=yes] .phone-clock {
+  color: var(--black);
+}
+.play-phone[data-open=yes] .screen[data-sky=night] .phone-clock {
+  color: #fff;
+}
+/* One column: the heading in one line, the iPhone, and the buttons under it. */
+@media (max-width: 820px) {
+  .play .say {
+    display: contents;
+  }
+  .play .say p {
+    display: none;
+  }
+  .play .wrap h2.display {
+    font-size: clamp(1.4rem, min(7.6vw, 4.4svh), 2.4rem);
+    white-space: nowrap;
+  }
+  .play h2 .line {
+    display: inline-block;
+    vertical-align: top;
+  }
+  .play .show {
+    flex: 0 1 auto;
+    height: min(50rem, calc(var(--room) - 10.2rem));
+  }
+  .play-phone {
+    height: 100%;
+    aspect-ratio: 421/800;
+  }
+  .play-phone .screen {
+    --c: 80;
+  }
+  .acts {
+    order: 3;
+    flex-wrap: nowrap;
+    gap: .6rem;
+    margin: 0;
+    width: 100%;
+    max-width: 34rem;
+  }
+  .acts button {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: .25rem;
+    min-height: 4.3rem;
+    border-radius: 1.3rem;
+    padding: .65rem .4rem;
+    font-size: .84rem;
+    line-height: 1.15;
+  }
+}

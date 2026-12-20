@@ -1,0 +1,108 @@
+// Uses the website as people do and says what does not work. Usage: node checks/run.mjs
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+import { chrome, sleep } from "./chrome.mjs";
+
+const DOCS = join(import.meta.dirname, "../docs"), TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".woff2": "font/woff2" };
+const server = createServer(async (request, response) => {
+  const path = normalize(new URL(request.url, "http://x").pathname), file = join(DOCS, path.endsWith("/") ? `${path}index.html` : path);
+  try { response.setHeader("Content-Type", TYPES[extname(file)] ?? "text/plain"); response.end(await readFile(file)); } catch { response.statusCode = 404; response.end(); }
+});
+await new Promise((done) => server.listen(0, "127.0.0.1", done));
+const SITE = `http://127.0.0.1:${server.address().port}`;
+
+const PHONES = [[320, 568], [375, 600], [402, 676], [402, 758], [440, 860]], OTHERS = [[640, 360], [844, 390], [768, 1024], [1024, 768], [1280, 720], [1920, 1080]];
+const STARTS = "(scrollTo({ top: 0, behavior: 'instant' }), [...document.querySelectorAll('.band, .end')].map((one) => one.getBoundingClientRect().top + scrollY))";
+const jump = (page, top) => page.js(`scrollTo({ top: ${top}, behavior: 'instant' })`);
+const fail = [], say = (name, problems) => { console.log(problems.length ? "FAIL" : "ok  ", name, problems.length ? `\n       ${problems.join("\n       ")}` : ""); fail.push(...problems); };
+
+/** Every section is as tall as the screen, and everything in it fits. While the next one comes over it, its heading stays whole. */
+const sections = (sizes) => async (page) => {
+  for (const [width, height] of sizes) {
+    await page.open(`${SITE}/es/`, width, height);
+    const starts = await page.js(STARTS), problems = [];
+    for (let n = 0; n < starts.length; n++) {
+      await jump(page, starts[n]);
+      await sleep(width < 500 ? 1100 : 900);
+      const [name, pitch, above, below, side, hidden] = await page.js(`(() => {
+        const one = [...document.querySelectorAll('.band, .end')][${n}], box = one.getBoundingClientRect(), round = one.matches('.end') ? 0 : parseFloat(getComputedStyle(one).borderTopLeftRadius);
+        const inside = [...one.querySelectorAll('.wrap > *, .say > *, .show > *, .dial > *')].filter((thing) => thing.getClientRects().length && !thing.matches('.say, .show')).map((thing) => thing.getBoundingClientRect());
+        return [one.id || 'end', box.height - round, Math.min(...inside.map((b) => b.top)) - box.top, box.bottom - round - Math.max(...inside.map((b) => b.bottom)), Math.max(...inside.map((b) => Math.max(b.right - innerWidth, -b.left))), one.querySelectorAll('.rises:not(.is-seen), h2:not(.is-seen)').length];
+      })()`);
+      if (pitch > height + 8 && height >= 560 && name !== "end") problems.push(`${name} is ${Math.round(pitch)} tall`);
+      if (above < 8 || side > 0 || (below < 0 && name !== "setup")) problems.push(`${name} does not fit: ${[above, below, side].map(Math.round)}`);
+      if (hidden) problems.push(`${name} keeps ${hidden} things hidden`);
+      if (n + 1 === starts.length) continue;
+      const tops = [];
+      for (const part of [0, 0.3, 0.8]) { await jump(page, starts[n] + part * height); await sleep(60); tops.push(await page.js(`document.querySelectorAll('.band h2')[${n}].getBoundingClientRect().top`)); }
+      if (height >= 560 && tops.some((top) => Math.abs(top - tops[0]) > 2)) problems.push(`${name} moves its heading: ${tops.map(Math.round)}`);
+    }
+    if (await page.js("document.documentElement.scrollWidth > innerWidth")) problems.push("the page moves sideways");
+    say(`sections at ${width}x${height}`, problems);
+  }
+};
+
+/** The Tab key, forward and back: what has the focus is in sight, on top and with a ring. */
+const keyboard = (width, height) => async (page) => {
+  await page.open(`${SITE}/`, width, height);
+  const total = await page.js("[...document.querySelectorAll('a[href], button, [tabindex=\"0\"]')].filter((one) => one.getClientRects().length).length"), problems = [];
+  for (let n = 0; n < total * 2 - 1; n++) {
+    await page.key("Tab", 9, n >= total);
+    await sleep(60);
+    const found = await page.js(`(async () => {
+      for (let last = -1, quiet = 0; quiet < 3; quiet = last === scrollY ? quiet + 1 : 0) { last = scrollY; await new Promise((done) => setTimeout(done, 40)); }
+      const one = document.activeElement, { left, top, width, height } = one.getBoundingClientRect(), on = document.elementFromPoint(left + width / 2, top + height / 2);
+      return one === document.body || (one.contains(on) && (one.matches('.lock') || getComputedStyle(one).outlineStyle !== 'none')) ? '' : (one.getAttribute('aria-label') ?? one.textContent).trim();
+    })()`);
+    if (found) problems.push(`${n < total ? "forward" : "back"}: ${found}`);
+  }
+  say(`keyboard at ${width}x${height}, ${total} things`, problems);
+};
+
+/** The iPhones, the dial and the button that stops the motion. */
+const touch = (lang) => async (page) => {
+  await page.open(`${SITE}/${lang}`, 1440, 900);
+  const starts = await page.js(STARTS), ids = await page.js("[...document.querySelectorAll('.band')].map((one) => one.id)"), problems = [];
+  const go = async (id) => { await jump(page, starts[ids.indexOf(id)]); await sleep(1300); };
+  const is = async (name, test) => { if (!(await page.js(test))) problems.push(name); };
+  const phone = "document.querySelector('#play-phone').dataset", step = "document.querySelector('.ask-step').textContent", steps = "JSON.parse(document.querySelector('#words').textContent).ask.steps";
+  await page.click("header [data-motion]");
+  await is("the motion stops", "document.documentElement.hasAttribute('data-paused') && getComputedStyle(document.querySelector('.stage .wave')).animationPlayState === 'paused'");
+  await page.click("header [data-motion]");
+  await go("hours");
+  const hour = await page.js("document.querySelector('[data-hour=from]').textContent");
+  await page.click("[data-end=from] circle");
+  await page.key("ArrowRight", 39); await sleep(100);
+  await is("a lock moves with the keyboard", `document.querySelector('[data-hour=from]').textContent !== ${JSON.stringify(hour)}`);
+  await go("ask");
+  await page.click("#ask-phone [data-app]"); await is("the app asks", `${step} === ${steps}.ask`);
+  await page.click("#ask-phone button:nth-child(2)"); await is("it asks twice", `${step} === ${steps}.sure`);
+  await page.click("#ask-phone .is-main"); await is("the app opens", `${step} === ${steps}.open`);
+  await sleep(8600); await is("the app closes by itself and the iPhone is at home", `${step} === ${steps}.over && !!document.querySelector('#ask-phone .ask-home')`);
+  await go("play"); await sleep(900);
+  await is("the Focus turns on by itself", `${phone}.focus === 'on'`);
+  await page.click(".phone-sun"); await sleep(900); await is("the sun opens the days", `${phone}.open === 'yes'`);
+  await page.click(".phone-close"); await sleep(900); await is("the cross closes them", `${phone}.open === 'no'`);
+  await page.click("[data-act=face]"); await sleep(900); await is("the button goes to Profiles", `${phone}.face === 'profiles'`);
+  await page.click("[data-act=focus]"); await is("the button turns the Focus off", `${phone}.focus === 'off'`);
+  for (const link of await page.js("[...new Set([...document.querySelectorAll('a[href]')].map((one) => one.href.split('#')[0]).filter((to) => to.startsWith('http')))]")) if (!(await fetch(link)).ok) problems.push(`link ${link}`);
+  await page.open(`${SITE}/${lang}accessibility/`, 1280, 720);
+  await page.js("document.querySelector('#colors').scrollIntoView({ behavior: 'instant' })"); await sleep(300);
+  await page.click(".swatches button:nth-child(9)");
+  await is("a color changes the section", "getComputedStyle(document.querySelector('#colors')).getPropertyValue('--back') === '#FF7467'");
+  say(`touch in ${lang || "en/"}`, problems);
+};
+
+const checks = [sections(PHONES.slice(0, 2)), sections(PHONES.slice(2)), sections(OTHERS.slice(0, 3)), sections(OTHERS.slice(3)), keyboard(1280, 720), keyboard(402, 758), touch(""), touch("es/")];
+// Four at a time, so that the computer has room for each one.
+await Promise.all([0, 1, 2, 3].map(async () => {
+  for (let check = checks.pop(); check; check = checks.pop()) {
+    const page = await chrome();
+    try { await check(page); if (page.problems.size) say("the console", [...page.problems]); } catch (error) { say("a check", [error.stack]); }
+    await page.close();
+  }
+}));
+server.close();
+console.log(fail.length ? `${fail.length} problems` : "Everything works.");
+process.exit(fail.length ? 1 : 0);

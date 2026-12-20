@@ -1,0 +1,223 @@
+{
+  "lang": "en",
+  "locale": "en-US",
+  "name": "English",
+  "page": {
+    "title": "Meanwhile: Focus Blocker",
+    "description": "Block the apps you choose while a Focus is on, and open them only a few times the rest of the day. For iPhone. No account, no ads, no connection.",
+    "skip": "Skip to content",
+    "pause": "Pause the animations",
+    "resume": "Play the animations"
+  },
+  "nav": {
+    "label": "Pages",
+    "privacy": "Privacy",
+    "support": "Support"
+  },
+  "scene": {
+    "headline": "Your apps\ncan wait.",
+    "names": [
+      "TikTok",
+      "Instagram",
+      "X",
+      "YouTube",
+      "Reddit"
+    ],
+    "waits": "can wait.",
+    "lead": "Block them while a Focus is on. The rest of the day, open them only as many times as you decide.",
+    "soon": "Coming soon to the App Store",
+    "scroll": "Scroll",
+    "begins": "The big change\nstarts today",
+    "day": "day in a row",
+    "days": "days in a row",
+    "captions": [
+      {
+        "title": "Don’t let life\npass you by.",
+        "text": "The days go by anyway, with a phone in your hand or without it."
+      },
+      {
+        "title": "It’s not\nmeanwhile.\nIt’s your life.",
+        "text": "The hours on your phone are hours of it too."
+      }
+    ]
+  },
+  "setup": {
+    "title": "Pick an app.\nSet a limit.",
+    "text": "How many times a day, how long each time, and on which days. That is all there is to it.",
+    "picture": "Somebody sets a limit: they pick TikTok, Instagram and YouTube, 10 times a day, 1 hour a day at most, and save it. It is in Profiles at once.",
+    "cancel": "Cancel",
+    "form": "Set a limit",
+    "save": "Save",
+    "apps": "Blocked apps",
+    "choose": "Choose app",
+    "limit": "Limit opens",
+    "times": "Times a day",
+    "each": "Each time",
+    "most": "Daily maximum",
+    "none": "None",
+    "minutes": "10 min",
+    "hour": "1 hr",
+    "mine": "My apps",
+    "opens": "10 opens a day, 10 minutes each",
+    "atMost": "At most 1 hour a day"
+  },
+  "hours": {
+    "title": "Don’t let\nsunrise catch\nyou scrolling.",
+    "text": "Your apps close at the hour and on the days you choose. Drag the locks. With a Focus too, either one is enough.",
+    "from": "From",
+    "to": "To",
+    "fromLabel": "Start of the block",
+    "toLabel": "End of the block",
+    "over": "From {a} on Sunday to {b} on Friday",
+    "same": "From {a} to {b}, Monday through Friday",
+    "h": "{h} hr",
+    "m": "{m} min"
+  },
+  "ask": {
+    "title": "Think before\nyou open.",
+    "text": "A blocked app does not just say no. It asks. Try it: open an app on this iPhone.",
+    "label": "An iPhone to try. It opens apps and asks first.",
+    "apps": [
+      "TikTok",
+      "Instagram",
+      "X"
+    ],
+    "use": "Use open {n} of 20?",
+    "opened": "Opened {k} times today. The last time was {m}.",
+    "before": "25 minutes ago",
+    "now": "a moment ago",
+    "notNow": "Not now",
+    "want": "I want to open it",
+    "one": "This is one of your 20",
+    "cost": "{l} will be left. It closes in 10 minutes.",
+    "go": "Open for 10 minutes",
+    "isOpen": "{a} is open",
+    "fast": "10 minutes go by in a few seconds here.",
+    "left": "{m} min left",
+    "leave": "Leave {a}",
+    "up": "Blocked by your daily limit",
+    "upText": "You used 1 hour today. Back tomorrow.",
+    "ok": "OK",
+    "steps": {
+      "home": "Tap an app to open it.",
+      "ask": "First it tells you which open this would be. The easy button is the one that leaves.",
+      "sure": "Want in? It asks once more, and the buttons trade places. Tapping without looking takes you out.",
+      "open": "You are in. When the time is up it closes by itself.",
+      "left": "You left, and it did not cost you an open.",
+      "out": "You left early. It still counts as one of your 20.",
+      "over": "The 10 minutes are over, so it closed by itself. Open another one, or not.",
+      "up": "That was the daily maximum. Now there is only OK, until tomorrow."
+    }
+  },
+  "hour": {
+    "title": "An hour a day.\nThen it is closed.",
+    "text": "Only the minutes you really use count. Too strict? Allow a minute more, as many times as you choose, for that limit only.",
+    "used": "of 60 minutes used",
+    "picture": "Six opens of 10 minutes fill the hour."
+  },
+  "days": {
+    "title": "Your days\nand your time.",
+    "text": "The days you kept melt together. Below them, your opens, your time in each app and your time per open.",
+    "picture": "December with sixteen days kept in a row and one day of rest between them.",
+    "month": "December 2026",
+    "kept": "16 days kept",
+    "row": "16 in a row",
+    "week": [
+      "S",
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S"
+    ],
+    "date": "Saturday, December 19",
+    "opens": "{n} opens",
+    "use": "in use",
+    "per": "per open"
+  },
+  "rest": {
+    "title": "Rest\ncounts too.",
+    "text": "Two days off in a week do not break the row."
+  },
+  "privacy": {
+    "title": "Nothing leaves\nyour iPhone.",
+    "text": "No account, no ads and no connection to the internet. Meanwhile never learns which apps you chose."
+  },
+  "play": {
+    "title": "Try it\nright here.",
+    "text": "Today says what is blocked, and until when. Turn the Focus on, touch the sun, go to Profiles.",
+    "picture": "Meanwhile on an iPhone. The buttons next to it change what it shows.",
+    "acts": {
+      "focus": "Turn on Work",
+      "focusOff": "Turn off Work",
+      "sun": "Touch the sun",
+      "close": "Close the sky",
+      "profiles": "Go to Profiles",
+      "today": "Back to Today"
+    },
+    "today": "Today",
+    "profiles": "Profiles",
+    "history": "History",
+    "none": "Nothing is blocked",
+    "work": "Work",
+    "blocked": "Blocked",
+    "limited": "Limited",
+    "open": "Open",
+    "ends": "Ends when your Focus ends.",
+    "endBlock": "End block",
+    "started": "A Focus started this block",
+    "linked": "Linked to a Focus",
+    "quiet": "Quiet evening",
+    "opens": "3 opens a day, 15 minutes each",
+    "of": "{a} of {b}",
+    "back": "Back tomorrow",
+    "sevenDays": "7 days",
+    "began": "Started on December 7"
+  },
+  "colors": {
+    "title": "Every limit\nhas its color.",
+    "text": "Sixteen of them. Or none at all, with Graphite.",
+    "now": "This one is",
+    "names": {
+      "blue": "Blue",
+      "sky": "Sky",
+      "teal": "Teal",
+      "mint": "Mint",
+      "green": "Green",
+      "lime": "Lime",
+      "gold": "Gold",
+      "orange": "Orange",
+      "coral": "Coral",
+      "red": "Red",
+      "pink": "Pink",
+      "magenta": "Magenta",
+      "purple": "Purple",
+      "indigo": "Indigo",
+      "brown": "Brown",
+      "slate": "Slate"
+    }
+  },
+  "everyone": {
+    "title": "For everyone.",
+    "list": [
+      "VoiceOver",
+      "Voice Control",
+      "Larger Text",
+      "Dark Interface",
+      "Differentiate Without Color",
+      "Sufficient Contrast",
+      "Reduced Motion"
+    ]
+  },
+  "footer": {
+    "title": "Meanwhile,\nlive a little.",
+    "label": "More about Meanwhile",
+    "privacy": "Privacy policy",
+    "support": "Support",
+    "accessibility": "Accessibility",
+    "write": "Write to us",
+    "made": "Made for iPhone and iPhone Duo.",
+    "owners": "Meanwhile has nothing to do with the apps named here. Their names and icons belong to their owners."
+  }
+}

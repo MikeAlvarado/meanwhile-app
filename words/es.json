@@ -1,0 +1,223 @@
+{
+  "lang": "es",
+  "locale": "es-MX",
+  "name": "Español",
+  "page": {
+    "title": "Meanwhile: Bloquea apps",
+    "description": "Bloquea las apps que elijas mientras un Enfoque está activado y ábrelas solo unas cuantas veces el resto del día. Para iPhone. Sin cuenta, sin anuncios y sin conexión.",
+    "skip": "Ir al contenido",
+    "pause": "Pausar las animaciones",
+    "resume": "Reanudar las animaciones"
+  },
+  "nav": {
+    "label": "Páginas",
+    "privacy": "Privacidad",
+    "support": "Soporte"
+  },
+  "scene": {
+    "headline": "Tus apps\npueden esperar.",
+    "names": [
+      "TikTok",
+      "Instagram",
+      "X",
+      "YouTube",
+      "Reddit"
+    ],
+    "waits": "puede esperar.",
+    "lead": "Bloquéalas mientras un Enfoque está activado. El resto del día, ábrelas solo las veces que tú decidas.",
+    "soon": "Muy pronto en la App Store",
+    "scroll": "Desliza",
+    "begins": "Hoy empieza\nel gran cambio",
+    "day": "día seguido",
+    "days": "días seguidos",
+    "captions": [
+      {
+        "title": "Que no se te\npase la vida.",
+        "text": "Los días pasan igual, con el celular en la mano o sin él."
+      },
+      {
+        "title": "No es\nmientras tanto.\nEs tu vida.",
+        "text": "Las horas en el celular también son horas de tu vida."
+      }
+    ]
+  },
+  "setup": {
+    "title": "Elige una app.\nPon un límite.",
+    "text": "Cuántas veces al día, cuánto tiempo cada vez y en qué días. Eso es todo.",
+    "picture": "Alguien pone un límite: elige TikTok, Instagram y YouTube, 10 veces al día, 1 hora al día como máximo, y lo guarda. Aparece en Perfiles al momento.",
+    "cancel": "Cancelar",
+    "form": "Poner límite",
+    "save": "Guardar",
+    "apps": "Apps bloqueadas",
+    "choose": "Elegir app",
+    "limit": "Limitar aperturas",
+    "times": "Veces al día",
+    "each": "Cada vez",
+    "most": "Máximo al día",
+    "none": "Ninguno",
+    "minutes": "10 min",
+    "hour": "1 h",
+    "mine": "Mis apps",
+    "opens": "10 aperturas al día de 10 minutos",
+    "atMost": "Máximo 1 hora al día"
+  },
+  "hours": {
+    "title": "Que no te\namanezca en\nel celular.",
+    "text": "Tus apps se cierran a la hora y los días que elijas. Arrastra los candados. Si también usas un Enfoque, basta con uno de los dos.",
+    "from": "Desde",
+    "to": "Hasta",
+    "fromLabel": "Inicio del bloqueo",
+    "toLabel": "Fin del bloqueo",
+    "over": "De {a} del domingo a {b} del viernes",
+    "same": "De {a} a {b}, de lunes a viernes",
+    "h": "{h} h",
+    "m": "{m} min"
+  },
+  "ask": {
+    "title": "Piensa antes\nde abrir.",
+    "text": "Una app bloqueada no solo dice que no. Te pregunta. Pruébalo: abre una app en este iPhone.",
+    "label": "Un iPhone para probar. Abre apps y pregunta antes.",
+    "apps": [
+      "TikTok",
+      "Instagram",
+      "X"
+    ],
+    "use": "¿Usar la {n} de 20?",
+    "opened": "Hoy la has abierto {k} veces. La última fue {m}.",
+    "before": "hace 25 minutos",
+    "now": "hace un momento",
+    "notNow": "Ahora no",
+    "want": "Quiero abrirla",
+    "one": "Esta es una de tus 20",
+    "cost": "Después te quedarán {l}. Se cierra en 10 minutos.",
+    "go": "Abrir por 10 minutos",
+    "isOpen": "{a} está abierta",
+    "fast": "Aquí 10 minutos pasan en unos segundos.",
+    "left": "Quedan {m} min",
+    "leave": "Salir de {a}",
+    "up": "Bloqueado por tu límite diario",
+    "upText": "Ya usaste 1 hora hoy. Vuelve mañana.",
+    "ok": "OK",
+    "steps": {
+      "home": "Toca una app para abrirla.",
+      "ask": "Primero te dice cuál de tus veces sería. El botón fácil es el que te saca.",
+      "sure": "¿Quieres entrar? Te pregunta una vez más y los botones cambian de lugar. Si tocas sin ver, sales.",
+      "open": "Ya entraste. Cuando se acaba el tiempo, se cierra sola.",
+      "left": "Saliste, y no gastaste ninguna vez.",
+      "out": "Saliste antes. Cuenta como una de tus 20.",
+      "over": "Pasaron los 10 minutos y se cerró sola. Abre otra, o no.",
+      "up": "Ese era el máximo del día. Ahora solo hay OK, hasta mañana."
+    }
+  },
+  "hour": {
+    "title": "Una hora al día.\nDespués, se cierra.",
+    "text": "Solo cuentan los minutos que de verdad usas. ¿Muy estricto? Permite un minuto más, las veces que tú elijas y solo en ese límite.",
+    "used": "de 60 minutos usados",
+    "picture": "Seis veces de 10 minutos llenan la hora."
+  },
+  "days": {
+    "title": "Tus días\ny tu tiempo.",
+    "text": "Los días que cumpliste se funden en uno. Debajo, tus aperturas, tu tiempo en cada app y tu tiempo por apertura.",
+    "picture": "Diciembre con dieciséis días cumplidos seguidos y un día de descanso entre ellos.",
+    "month": "Diciembre de 2026",
+    "kept": "16 días cumplidos",
+    "row": "16 seguidos",
+    "week": [
+      "D",
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S"
+    ],
+    "date": "Sábado, 19 de diciembre",
+    "opens": "{n} aperturas",
+    "use": "de uso",
+    "per": "por apertura"
+  },
+  "rest": {
+    "title": "Descansar\ntambién cuenta.",
+    "text": "Dos días libres a la semana no rompen la fila."
+  },
+  "privacy": {
+    "title": "Nada sale\nde tu iPhone.",
+    "text": "Sin cuenta, sin anuncios y sin conexión a internet. Meanwhile nunca sabe qué apps elegiste."
+  },
+  "play": {
+    "title": "Pruébala\naquí mismo.",
+    "text": "Hoy dice qué está bloqueado y hasta cuándo. Activa el Enfoque, toca el sol o ve a Perfiles.",
+    "picture": "Meanwhile en un iPhone. Los botones de al lado cambian lo que muestra.",
+    "acts": {
+      "focus": "Activar Trabajo",
+      "focusOff": "Desactivar Trabajo",
+      "sun": "Tocar el sol",
+      "close": "Cerrar el cielo",
+      "profiles": "Ir a Perfiles",
+      "today": "Volver a Hoy"
+    },
+    "today": "Hoy",
+    "profiles": "Perfiles",
+    "history": "Historial",
+    "none": "Nada bloqueado",
+    "work": "Trabajo",
+    "blocked": "Bloqueado",
+    "limited": "Limitado",
+    "open": "Abierto",
+    "ends": "Termina cuando termine tu Enfoque.",
+    "endBlock": "Terminar bloqueo",
+    "started": "Un Enfoque inició este bloqueo",
+    "linked": "Vinculado a un Enfoque",
+    "quiet": "Noche tranquila",
+    "opens": "3 aperturas al día de 15 minutos",
+    "of": "{a} de {b}",
+    "back": "Vuelve mañana",
+    "sevenDays": "7 días",
+    "began": "Empezó el 7 de diciembre"
+  },
+  "colors": {
+    "title": "Cada límite\ntiene su color.",
+    "text": "Son dieciséis. O ninguno, con Grafito.",
+    "now": "Este es",
+    "names": {
+      "blue": "Azul",
+      "sky": "Celeste",
+      "teal": "Verde azulado",
+      "mint": "Menta",
+      "green": "Verde",
+      "lime": "Lima",
+      "gold": "Dorado",
+      "orange": "Naranja",
+      "coral": "Coral",
+      "red": "Rojo",
+      "pink": "Rosa",
+      "magenta": "Magenta",
+      "purple": "Morado",
+      "indigo": "Índigo",
+      "brown": "Café",
+      "slate": "Pizarra"
+    }
+  },
+  "everyone": {
+    "title": "Para todas\nlas personas.",
+    "list": [
+      "VoiceOver",
+      "Control por voz",
+      "Texto más grande",
+      "Interfaz oscura",
+      "Diferenciar sin color",
+      "Contraste suficiente",
+      "Movimiento reducido"
+    ]
+  },
+  "footer": {
+    "title": "Mientras tanto,\nvive un poco.",
+    "label": "Más sobre Meanwhile",
+    "privacy": "Política de privacidad",
+    "support": "Soporte",
+    "accessibility": "Accesibilidad",
+    "write": "Escríbenos",
+    "made": "Hecha para iPhone y iPhone Duo.",
+    "owners": "Meanwhile no tiene relación con las apps que se nombran aquí. Sus nombres y sus iconos son de sus dueños."
+  }
+}

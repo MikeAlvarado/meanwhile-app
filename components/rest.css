@@ -1,0 +1,12 @@
+/* The week draws itself, and the day of rest does not break it. */
+.rest .week {
+  width: min(100%, 44rem);
+  margin-top: clamp(1.6rem, 6svh, 4rem);
+}
+.js .rest .week-days {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.9s cubic-bezier(.45, 0, .2, 1) .45s;
+}
+.js .rest .is-seen .week-days {
+  clip-path: inset(0);
+}

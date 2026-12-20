@@ -1,0 +1,91 @@
+/* The end of the accessibility page. The band takes the color that is touched. */
+.band.colors {
+  position: relative;
+  top: auto;
+  height: auto;
+  margin-top: 0;
+  pointer-events: auto;
+  transition: background-color .5s, color .5s;
+}
+.band.colors>.wrap {
+  height: auto;
+  align-items: flex-start;
+  padding-block: clamp(4rem, 9vw, 7rem) calc(var(--r) + clamp(4rem, 9vw, 7rem));
+}
+.band.colors h2.display {
+  font-size: clamp(2.3rem, 4.4vw, 4.4rem);
+}
+.colors .say, .everyone {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.swatches {
+  --gap: clamp(.45rem, 1vw, 1rem);
+  --row: 8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin-top: 2.4rem;
+}
+.swatches button {
+  flex: 0 0 calc((100% - (var(--row) - 1) * var(--gap)) / var(--row) - .1px);
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--c);
+  padding: 0;
+  transition: scale .16s ease-out;
+}
+.swatches [aria-pressed=true] {
+  box-shadow: 0 0 0 4px var(--back), 0 0 0 7px var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .swatches button:hover {
+    scale: 1.08;
+  }
+}
+.swatches button:active {
+  scale: .94;
+}
+.colors .colors-now {
+  margin-top: 2.2rem;
+}
+.colors-now .display {
+  display: block;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  margin-top: .3rem;
+}
+.everyone ul {
+  margin-top: clamp(1.4rem, 2.6vw, 2.4rem);
+}
+.everyone li {
+  font-family: "Mona Sans", sans-serif;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -.03em;
+  font-size: clamp(1.2rem, 2.2vw, 2.1rem);
+  line-height: 1.2;
+  padding: .36em 0;
+  border-top: 3px solid;
+}
+@media (max-width: 820px) {
+  .band.colors>.wrap {
+    align-items: center;
+    gap: 4.5rem;
+  }
+  .colors .say, .everyone {
+    flex: none;
+    width: 100%;
+  }
+  .swatches {
+    --row: 4;
+    max-width: 22rem;
+    margin: 2rem auto 0;
+  }
+}
+@media (forced-colors: active) {
+  .swatches button {
+    forced-color-adjust: none;
+  }
+}

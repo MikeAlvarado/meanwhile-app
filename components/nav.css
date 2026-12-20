@@ -1,0 +1,58 @@
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem clamp(1.2rem, 5vw, 5rem);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.nav a {
+  text-decoration: none;
+  padding: .7rem 0;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 3vw, 2.4rem);
+}
+.nav-links a:hover {
+  text-decoration: underline;
+}
+.nav-links .motion {
+  margin-right: -.6rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-family: "Mona Sans", sans-serif;
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -.03em;
+}
+@media (max-width: 820px) {
+  .nav {
+    font-size: .95rem;
+  }
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 350px) {
+  .nav-links .motion {
+    display: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .nav, .chip {
+    font-weight: 800;
+  }
+}

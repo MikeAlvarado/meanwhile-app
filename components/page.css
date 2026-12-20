@@ -1,0 +1,174 @@
+/* What every page shares: the colors, the type, the focus ring, and how things come into view. */
+@font-face {
+  font-family: "Mona Sans";
+  src: url(mona-sans.woff2) format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+:root {
+  --blue: #1F46F0;
+  --night: #0E1136;
+  --dusk: #2A2E6E;
+  --cream: #F4EFDC;
+  --black: #17161B;
+  --paper: #F2F2F7;
+  --sun: #FFD035;
+  --kept: #FFD24A;
+  --kept-ink: #4A3200;
+  --gray: #5F5F68;
+  --system: -apple-system, BlinkMacSystemFont, "Mona Sans", sans-serif;
+  --r: clamp(2.6rem, 5.2vw, 5rem);
+}
+/* A phone has two heights: --full with the small bars of the browser, and --safe with the large ones. */
+:root {
+  --full: 100lvh;
+  --safe: 100svh;
+  --bar: calc(var(--full) - var(--safe));
+}
+/* --smooth is the spring of iOS, as the app uses it. It takes 0.7 seconds, and its last part is too small to see. */
+:root {
+  --smooth: linear(0, .04541, .1465, .2678, .3895, .5015, .5993, .6819, .75, .8052, .8493, .884, .9113, .9324, .9487, .9612, .9707, .978, .9835, .9877, .9908, .9931, .9949, .9962, .9972, .9979, .9985, .9989, 1);
+  --time: 1.05s;
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --pop: cubic-bezier(.3, 1.5, .5, 1);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  font: 500 clamp(1.1rem, .95rem + .6vw, 1.4rem)/1.45 var(--system);
+  background: var(--tint, var(--night));
+  color: var(--black);
+  overflow-x: clip;
+}
+main, .end {
+  overflow-x: clip;
+}
+:where(p,li) {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: .2em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+ul, ol {
+  list-style: none;
+  padding: 0;
+}
+svg {
+  display: block;
+}
+/* A dark ring between two white ones, so that it shows on every color. */
+:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 9px #fff;
+}
+.display {
+  font-family: "Mona Sans", -apple-system, sans-serif;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -.045em;
+  line-height: .96;
+  text-wrap: balance;
+}
+h1.display {
+  font-size: clamp(3rem, 8.4vw, 8.6rem);
+}
+h2.display {
+  font-size: clamp(2.5rem, 6.6vw, 6.4rem);
+}
+.wrap {
+  width: min(100%, 92rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.2rem, 5vw, 5rem);
+}
+/* It says something and does nothing, so it does not look like a button. */
+.chip {
+  display: inline-block;
+  border-radius: 99px;
+  padding: .5em 1.1em;
+  font-weight: 700;
+  background: rgb(255 255 255/.6);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute;
+  left: -99rem;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 20;
+  background: #fff;
+  color: #000;
+  padding: .6rem 1rem;
+  border-radius: 99px;
+}
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.app-icon, .symbol {
+  flex: none;
+}
+/* What enters comes up once. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding: .08em .05em .17em;
+  margin: -.08em -.05em -.17em;
+}
+.line>span {
+  display: block;
+}
+.js h2 .line>span {
+  transform: translateY(112%);
+  transition: transform 1s var(--out) calc(var(--d, 0ms) + var(--n, 0) * 95ms);
+}
+.js h2.is-seen .line>span {
+  transform: none;
+}
+.rises {
+  transition: opacity .7s ease-out var(--d, 0ms), transform .9s var(--out) var(--d, 0ms);
+}
+.rises:not(.is-seen) {
+  opacity: 0;
+  transform: translateY(1.6rem);
+}
+@media (max-width: 820px) {
+  h1.display {
+    font-size: clamp(2.4rem, min(12.4vw, 8svh), 5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation: none!important;
+    transition: none!important;
+  }
+}

@@ -1,0 +1,14 @@
+/* Safari paints its bars with the color of these two. */
+.strip {
+  position: fixed;
+  inset-inline: 0;
+  z-index: 9;
+  height: 6px;
+  pointer-events: none;
+}
+.strip-top {
+  top: 0;
+}
+.strip-bottom {
+  bottom: 0;
+}
