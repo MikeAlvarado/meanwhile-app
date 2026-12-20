@@ -82,7 +82,7 @@ button{font:inherit;color:inherit}svg{display:block}
 /* ---------- Bands. Each one slides over the one before, which waits behind it. ---------- */
 .band{--air:clamp(2.2rem,7svh,6rem);--foot:clamp(1.4rem,5svh,4rem);position:sticky;top:var(--top,0);height:calc(var(--full) + var(--r));min-height:calc(31rem + var(--r));background:var(--s);color:var(--i);border-radius:var(--r) var(--r) 0 0;margin-top:calc(var(--r)*-1);overflow:hidden;isolation:isolate;pointer-events:none}.band>.in>*{pointer-events:auto}
 .band>.in{height:100%;display:grid;align-content:center;padding-block:calc(var(--air) + var(--bar)*.3) calc(var(--r) + var(--foot) + var(--bar)*.7)}.band h2.wide{font-size:clamp(2.2rem,min(6.4vw,12svh),6.2rem)}.two-up h2.wide{font-size:clamp(2.2rem,min(5.9vw,12svh),4.85rem)}.band h2+p{margin-top:clamp(.8rem,2.4svh,1.4rem)}
-.covered>*{visibility:hidden}
+.covered,.covered>*{visibility:hidden}
 .two-up{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(1.5rem,5vw,6rem);align-items:center}
 .phone{position:relative;height:min(49rem,calc(var(--safe) - var(--air) - var(--foot)));max-width:100%;margin:0 auto;aspect-ratio:603/1311;border-radius:3.6rem;background:#0b0b10;padding:.6rem;box-shadow:0 30px 70px -20px rgb(0 0 0/.4)}
 
@@ -120,7 +120,7 @@ button{font:inherit;color:inherit}svg{display:block}
 46%{transform:translate(calc(336*var(--u)),calc(526*var(--u)));animation-timing-function:ease-out}47%{transform:translate(calc(336*var(--u)),calc(526*var(--u))) scale(.74)}48.5%,52%{transform:translate(calc(336*var(--u)),calc(526*var(--u)));animation-timing-function:ease-in-out}
 57.5%{opacity:1;transform:translate(calc(350*var(--u)),calc(98*var(--u)));animation-timing-function:ease-out}58.5%{opacity:1;transform:translate(calc(350*var(--u)),calc(98*var(--u))) scale(.74)}60%{opacity:1;transform:translate(calc(350*var(--u)),calc(98*var(--u)))}63%,100%{opacity:0;transform:translate(calc(350*var(--u)),calc(98*var(--u)))}}
 
-.play{--s:#F2F2F7;--i:#17161B;transition:color .5s ease}.play[data-focus=on]{color:#fff}
+.play{--s:#F2F2F7;--i:#17161B;transition:color .5s ease}.play[data-focus=on]{background-color:#1F46F0;transition:color .5s ease,background-color 0s .7s}.play[data-focus=on]{color:#fff}
 .play .blue{position:absolute;inset:0;z-index:-1;background:#1F46F0;opacity:0;transition:opacity .6s ease}.play[data-focus=on] .blue{opacity:1}
 .acts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}.acts button{display:inline-flex;align-items:center;gap:.6rem;border:0;border-radius:99px;padding:.95rem 1.4rem;font-weight:700;cursor:pointer;background:rgb(127 127 150/.18);transition:scale .16s ease-out,background-color .5s,color .5s}
 .acts button:first-child{background:#1F46F0;color:#fff}.play[data-focus=on] .acts button:first-child{background:#fff;color:#1F46F0}.play[data-focus=on] .acts button{background:rgb(255 255 255/.2)}.acts button:active{scale:.96}.acts svg{width:1.35rem;height:1.35rem}
@@ -202,6 +202,8 @@ button{font:inherit;color:inherit}svg{display:block}
 
 /* The page ends at night, with the moon of tonight over the land. */
 .end{position:relative;z-index:1;min-height:var(--full);color:#F4EFDC;padding:clamp(3.4rem,min(12vw,11svh),8rem) 0 clamp(8.5rem,24svh,19rem);border-radius:var(--r) var(--r) 0 0;margin-top:calc(var(--r)*-1);overflow:hidden;isolation:isolate}.end>.sky{z-index:-2}.end .pill{margin:2.2rem 0 clamp(2.4rem,5vw,4.5rem)}.end ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 2rem;font-weight:600;font-size:1.05rem}.end li a{display:inline-block;padding:.5rem 0}.end small{display:block;margin-top:1.4rem;font-size:1rem}.end small+small{margin-top:.5rem;max-width:60ch;opacity:.85}
+/* The last band also stays while the end comes over it: main goes on for one more screen, under the end. */
+.home main::after{content:"";display:block;height:var(--full)}.home .end{margin-top:calc(0px - var(--full) - var(--r))}
 .end>.moon{position:absolute;z-index:-1;right:clamp(1.2rem,9vw,11rem);bottom:clamp(5rem,13svh,9rem);width:clamp(9rem,min(22vw,42svh),22rem);aspect-ratio:1;border-radius:50%;background:#F4EFDC;overflow:hidden}
 .shore{position:absolute;inset:auto 0 0;height:clamp(7rem,min(19vw,19svh),17rem)}.shore .bn{top:calc(12% + var(--k)*22%)}.shore .w{height:clamp(46px,6vw,90px);top:calc(clamp(46px,6vw,90px)*-.5)}.shore .bn::after{top:calc(clamp(46px,6vw,90px)*.46);height:30rem}
 

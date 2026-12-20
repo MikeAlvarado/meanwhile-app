@@ -65,17 +65,18 @@ repaint();
 
 // A band that is taller than the screen waits with its end in sight while the next one slides over it.
 const bands = $$(".band"), probe = document.createElement("div");
-// The height that is left when the bars of the browser show, so that nothing at the end of a band is under them.
-probe.style.cssText = "position:absolute;height:var(--safe);width:0;visibility:hidden";
+// A band stays at the top while the next one covers it. Only one that is taller than the screen goes up first, as
+// much as it needs to show its end. Its last round corner does not count: it is always under the next band.
+probe.style.cssText = "position:absolute;height:var(--full);width:0;visibility:hidden";
 document.body.append(probe);
-const place = () => { const height = probe.offsetHeight; bands.forEach((band) => band.style.setProperty("--top", `${Math.min(0, height - band.offsetHeight)}px`)); };
+const place = () => { const height = probe.offsetHeight + parseFloat(getComputedStyle(bands[0]).borderTopLeftRadius); bands.forEach((band) => band.style.setProperty("--top", `${Math.min(0, Math.round(height - band.offsetHeight))}px`)); };
 if ("ResizeObserver" in window) { const size = new ResizeObserver(place); bands.forEach((band) => size.observe(band)); size.observe(probe); } else place();
 // Some browsers on a phone do not say how much their bars take. They show it when the bars get small, which is while
 // the first screen is still there, so the bands below can take the right height before anybody sees them.
 let wide = 0, tall = 0, short = 0;
 const measure = () => {
   if (!matchMedia("(hover: none)").matches || (wide && scrollY > scene.offsetHeight - innerHeight * 1.2) || (window.visualViewport?.scale ?? 1) > 1.01) return;
-  const root = document.documentElement, size = (unit) => { probe.style.height = unit; const height = probe.offsetHeight; probe.style.height = "var(--safe)"; return height; };
+  const root = document.documentElement, size = (unit) => { probe.style.height = unit; const height = probe.offsetHeight; probe.style.height = "var(--full)"; return height; };
   if (wide !== innerWidth) { wide = innerWidth; tall = size("100lvh"); short = size("100svh"); }
   const high = Math.max(tall, innerHeight), low = Math.min(short, innerHeight);
   if (high === tall && low === short) return;
