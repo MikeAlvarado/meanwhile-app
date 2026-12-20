@@ -13,12 +13,14 @@ $$(".moon").forEach((moon) => { moon.innerHTML = `<svg viewBox="0 0 100 100" ari
 
 // ---------- The first screen follows the scroll. Most browsers do it by themselves, and this is for the others.
 const scene = $(".scene"), numbers = $$(".many b", scene), sunny = $(".sunny .many"), alone = CSS.supports("animation-timeline: view()");
-const stops = [[0, 1], [0.15, 1], [0.64, 7], [1, 7]];
+const stops = [[0, 1], [0.08, 1], [0.64, 7], [1, 7]];
 let asked = false, days = 0;
 const follow = () => {
   asked = false;
   const part = Math.min(0.9999, Math.max(0, scrollY / (scene.offsetHeight - innerHeight)));
   if (!alone) scene.style.setProperty("--p", part.toFixed(4));
+  // The sea and the stars rest once the next band begins to come over them.
+  scene.classList.toggle("late", part > 0.73);
   const i = stops.findIndex(([end]) => part < end), [[a, from], [b, to]] = [stops[i - 1], stops[i]];
   const now = still.matches ? 7 : Math.round(from + ((to - from) * (part - a)) / (b - a));
   if (now !== days) { days = now; numbers.forEach((number) => { number.textContent = now; }); sunny.lastElementChild.textContent = now === 1 ? sunny.dataset.one : sunny.dataset.row; }
@@ -28,7 +30,7 @@ follow();
 
 // Safari on a phone paints its bars with the color of what touches them, and it only looks at strips that stay in
 // place. So there is one at each end, with the color of the sky, of the land or of the band that is there.
-const skies = [[0.09, "#FFD9C2"], [0.46, "#A9DCFF"], [0.85, "#0E1136"], [9, "#F2F2F7"]], lands = $$(".stage .bn").map((band) => band.style.color);
+const skies = [[0.045, "#FFD9C2"], [0.385, "#A9DCFF"], [9, "#0E1136"]], lands = $$(".stage .bn").map((band) => band.style.color);
 // Other browsers on a phone have bars of their own, and there the strips would only be in the way.
 const isSafari = CSS.supports("-webkit-touch-callout", "none") && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|DuckDuckGo/.test(navigator.userAgent);
 const bars = isSafari ? { top: null, bottom: null } : {}, shades = {};
@@ -49,9 +51,9 @@ const paint = () => {
   due = false;
   const part = scrollY / (scene.offsetHeight - innerHeight), stack = bands.concat($(".end"));
   const under = (line) => stack.filter((one) => one.getBoundingClientRect().top <= line).pop();
-  const high = under(4), low = under(innerHeight - 4), grown = Math.min(1, Math.max(0, (part - 0.08) / 0.56));
+  const high = under(4), low = under(innerHeight - 4), grown = Math.min(1, Math.max(0, (part - 0.08) / 0.54));
   const row = Math.floor((100 - (79 - 10 * grown)) / (6 - 1.4 * grown));
-  const colors = [high ? ground(high) : skies.find(([end]) => part < end)[1], low ? ground(low) : part > 0.74 ? "#F2F2F7" : lands[Math.min(6, Math.max(0, row - 1))]];
+  const colors = [high ? ground(high) : skies.find(([end]) => part < end)[1], low ? ground(low) : lands[Math.min(6, Math.max(0, row - 1))]];
   document.body.style.setProperty("--tint", colors[0]);
   if ("top" in bars) {
     strip("top", colors[0]);
@@ -75,7 +77,7 @@ if ("ResizeObserver" in window) { const size = new ResizeObserver(place); bands.
 // the first screen is still there, so the bands below can take the right height before anybody sees them.
 let wide = 0, tall = 0, short = 0;
 const measure = () => {
-  if (!matchMedia("(hover: none)").matches || (wide && scrollY > scene.offsetHeight - innerHeight * 1.2) || (window.visualViewport?.scale ?? 1) > 1.01) return;
+  if (!matchMedia("(hover: none)").matches || (wide && scrollY > scene.offsetHeight - innerHeight * 2.2) || (window.visualViewport?.scale ?? 1) > 1.01) return;
   const root = document.documentElement, size = (unit) => { probe.style.height = unit; const height = probe.offsetHeight; probe.style.height = "var(--full)"; return height; };
   if (wide !== innerWidth) { wide = innerWidth; tall = size("100lvh"); short = size("100svh"); }
   const high = Math.max(tall, innerHeight), low = Math.min(short, innerHeight);
@@ -245,7 +247,7 @@ if (!still.matches) setInterval(() => {
 }, 2600);
 
 // ---------- What a band holds comes up once, one thing after another, when the band is in view.
-const plain = $$(".band .say > p, .acts, .band.day p, .hour, .priv p, .end .pill, .end ul, .end small, .band .phone, .dial, .cal");
+const plain = $$(".band .say > p, .acts, .band.day p, .hour, .priv p, .rest p, .rest .week, .end .pill, .end ul, .end small, .band .phone, .dial, .cal");
 plain.forEach((target) => target.classList.add("up-in"));
 const targets = plain.concat($$(".band h2, .end h2"));
 if (still.matches || !("IntersectionObserver" in window)) targets.forEach((target) => target.classList.add("seen"));
@@ -266,10 +268,10 @@ else {
 if ("IntersectionObserver" in window) {
   const rest = new IntersectionObserver((entries) => entries.forEach((entry) => entry.target.classList.toggle("far", !entry.isIntersecting)), { rootMargin: "40% 0px" });
   $$("main > section, footer").forEach((part) => rest.observe(part));
-  const parts = bands.concat($(".end"));
+  const parts = [scene].concat(bands, $(".end"));
   const cover = new IntersectionObserver((entries) => entries.forEach((entry) => {
     const before = parts[parts.indexOf(entry.target) - 1];
     before?.classList.toggle("covered", entry.boundingClientRect.top <= 0);
   }), { rootMargin: "0px 0px -99.9% 0px" });
-  parts.forEach((part) => cover.observe(part));
+  parts.slice(1).forEach((part) => cover.observe(part));
 }
