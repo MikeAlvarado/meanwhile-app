@@ -13,7 +13,7 @@ $$(".moon").forEach((moon) => { moon.innerHTML = `<svg viewBox="0 0 100 100" ari
 
 // ---------- The first screen follows the scroll. Most browsers do it by themselves, and this is for the others.
 const scene = $(".scene"), numbers = $$(".many b", scene), alone = CSS.supports("animation-timeline: view()");
-const stops = [[0, 1], [0.17, 1], [0.42, 30], [0.52, 40], [0.74, 100], [1, 100]];
+const stops = [[0, 1], [0.11, 1], [0.38, 30], [0.48, 42], [0.67, 100], [1, 100]];
 let asked = false, days = 0;
 const follow = () => {
   asked = false;
@@ -28,7 +28,7 @@ follow();
 
 // Safari on a phone paints its bars with the color of what touches them, and it only looks at strips that stay in
 // place. So there is one at each end, with the color of the sky, of the land or of the band that is there.
-const skies = [[0.1, "#FFD9C2"], [0.46, "#A9DCFF"], [0.87, "#0E1136"], [9, "#F2F2F7"]], lands = $$(".stage .bn").map((band) => band.style.color);
+const skies = [[0.07, "#FFD9C2"], [0.43, "#A9DCFF"], [0.84, "#0E1136"], [9, "#F2F2F7"]], lands = $$(".stage .bn").map((band) => band.style.color);
 const bars = CSS.supports("-webkit-touch-callout", "none") ? { top: null, bottom: null } : {}, shades = {};
 // Safari looks at a strip once, when it is new.
 const strip = (side, color) => {
@@ -47,9 +47,9 @@ const paint = () => {
   due = false;
   const part = scrollY / (scene.offsetHeight - innerHeight), stack = bands.concat($(".end"));
   const under = (line) => stack.filter((one) => one.getBoundingClientRect().top <= line).pop();
-  const high = under(4), low = under(innerHeight - 4), grown = Math.min(1, Math.max(0, (part - 0.1) / 0.64));
+  const high = under(4), low = under(innerHeight - 4), grown = Math.min(1, Math.max(0, (part - 0.07) / 0.6));
   const row = Math.floor((100 - (79 - 11 * grown)) / (6 - 1.6 * grown));
-  const colors = [high ? ground(high) : skies.find(([end]) => part < end)[1], low ? ground(low) : part > 0.8 ? "#F2F2F7" : lands[Math.min(6, Math.max(0, row - 1))]];
+  const colors = [high ? ground(high) : skies.find(([end]) => part < end)[1], low ? ground(low) : part > 0.74 ? "#F2F2F7" : lands[Math.min(6, Math.max(0, row - 1))]];
   document.body.style.setProperty("--tint", colors[0]);
   if ("top" in bars) {
     strip("top", colors[0]);
