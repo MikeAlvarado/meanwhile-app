@@ -47,12 +47,12 @@ const shadow = [...edge(growing ? -1 : 1), ...edge(limit).reverse()].map((point)
 $$(".moon").forEach((moon) => { moon.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="currentColor" points="${shadow}"/></svg>`; });
 }
 {
-const scene = $(".scene"), numbers = $$(".orb-number"), name = $(".orb-sun .orb-name"), alone = CSS.supports("animation-timeline: view()");
+const scene = $(".scene"), stage = $(".stage"), numbers = $$(".orb-number"), name = $(".orb-sun .orb-name"), alone = CSS.supports("animation-timeline: view()");
 const stops = [[0, 1], [0.08, 1], [0.64, 7], [1, 7]];
 let asked = false, days = 0;
 function follow() {
 asked = false;
-const part = Math.min(0.9999, Math.max(0, scrollY / (scene.offsetHeight - innerHeight)));
+const part = Math.min(0.9999, Math.max(0, scrollY / (scene.offsetHeight - stage.offsetHeight)));
 if (!alone) scene.style.setProperty("--p", part.toFixed(4));
 scene.classList.toggle("is-late", part > 0.73);
 const next = stops.findIndex(([end]) => part < end), [[a, from], [b, to]] = [stops[next - 1], stops[next]];
@@ -90,21 +90,17 @@ const height = probe.offsetHeight + parseFloat(getComputedStyle(bands[0]).border
 bands.forEach((band) => band.style.setProperty("--top", `${Math.min(0, Math.round(height - band.offsetHeight))}px`));
 });
 [probe, ...bands].forEach((one) => size.observe(one));
-let width = 0, tall = 0, short = 0;
 function measure() {
-const zoomed = (window.visualViewport?.scale ?? 1) > 1.01, below = width && scrollY > scene.offsetHeight - innerHeight * 2.2;
-if (!matchMedia("(hover: none)").matches || zoomed || below) return;
-if (width !== innerWidth) {
-const read = (unit) => { probe.style.height = unit; return probe.offsetHeight; };
-[width, tall, short] = [innerWidth, read("100lvh"), read("100svh")];
+if (!matchMedia("(hover: none)").matches || (window.visualViewport?.scale ?? 1) > 1.01) return;
+const read = (height) => { probe.style.height = height; return probe.offsetHeight; };
+root.style.removeProperty("--safe");
+const full = read("var(--full)"), safe = read("var(--safe)"), seen = window.visualViewport?.height ?? innerHeight;
 probe.style.height = "var(--full)";
+smallest = width === innerWidth ? Math.min(smallest, safe, seen) : Math.min(safe, seen);
+width = innerWidth;
+if (smallest < safe && smallest > full * 0.8) root.style.setProperty("--safe", `${Math.round(smallest)}px`);
 }
-const high = Math.max(tall, innerHeight), low = Math.min(short, innerHeight);
-if (high === tall && low === short) return;
-[tall, short] = [high, low];
-root.style.setProperty("--full", `${high}px`);
-root.style.setProperty("--safe", `${low}px`);
-}
+let width = 0, smallest = Infinity;
 addEventListener("resize", measure, { passive: true });
 measure();
 const parts = [scene, ...bands, end];
@@ -131,7 +127,7 @@ if (!inSight || band.getBoundingClientRect().top > 1) scrollTo({ top: start(band
 });
 }
 {
-const scene = $(".scene"), play = $(".play"), sections = $$(".band, .end"), meta = $("meta[name=theme-color]");
+const scene = $(".scene"), stage = $(".stage"), play = $(".play"), sections = $$(".band, .end"), meta = $("meta[name=theme-color]");
 const land = $$(".stage .layer").map((layer) => layer.style.color);
 const sky = [[0.045, "#FFD9C2"], [0.385, "#A9DCFF"], [Infinity, "#0E1136"]];
 const isSafari = CSS.supports("-webkit-touch-callout", "none") && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|DuckDuckGo/.test(navigator.userAgent);
@@ -152,7 +148,7 @@ return section.style.getPropertyValue("--back");
 }
 function paint() {
 asked = false;
-const part = scrollY / (scene.offsetHeight - innerHeight), at = (line) => sections.filter((one) => one.getBoundingClientRect().top <= line).pop();
+const part = scrollY / (scene.offsetHeight - stage.offsetHeight), at = (line) => sections.filter((one) => one.getBoundingClientRect().top <= line).pop();
 const high = at(4), low = at(innerHeight - 4);
 const grown = Math.min(1, Math.max(0, (part - 0.08) / 0.54)), row = Math.floor((100 - (79 - 10 * grown)) / (6 - 1.4 * grown));
 const top = high ? ground(high) : sky.find(([last]) => part < last)[1];

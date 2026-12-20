@@ -2,7 +2,7 @@
 // strips that stay in place. So there is one at each end, with the color of the sky, of the land or of the section there.
 import { $, $$ } from "./page.js";
 
-const scene = $(".scene"), play = $(".play"), sections = $$(".band, .end"), meta = $("meta[name=theme-color]");
+const scene = $(".scene"), stage = $(".stage"), play = $(".play"), sections = $$(".band, .end"), meta = $("meta[name=theme-color]");
 const land = $$(".stage .layer").map((layer) => layer.style.color);
 // The last part of the way where each color of the sky is at the top.
 const sky = [[0.045, "#FFD9C2"], [0.385, "#A9DCFF"], [Infinity, "#0E1136"]];
@@ -27,7 +27,7 @@ function ground(section) {
 }
 function paint() {
   asked = false;
-  const part = scrollY / (scene.offsetHeight - innerHeight), at = (line) => sections.filter((one) => one.getBoundingClientRect().top <= line).pop();
+  const part = scrollY / (scene.offsetHeight - stage.offsetHeight), at = (line) => sections.filter((one) => one.getBoundingClientRect().top <= line).pop();
   const high = at(4), low = at(innerHeight - 4);
   // Which band of the land touches the lower edge while they come up.
   const grown = Math.min(1, Math.max(0, (part - 0.08) / 0.54)), row = Math.floor((100 - (79 - 10 * grown)) / (6 - 1.4 * grown));

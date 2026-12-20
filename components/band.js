@@ -14,23 +14,20 @@ const size = new ResizeObserver(() => {
 });
 [probe, ...bands].forEach((one) => size.observe(one));
 
-// Some browsers on a phone do not say how much their bars take. They show it when the bars get small, which is while the
-// first screen is still there, so the sections below can take the right height before anybody sees them.
-let width = 0, tall = 0, short = 0;
+// Some browsers on a phone do not say in CSS how much their large bars take, and it shows only in the height of the window.
+// That number can also be wrong: Chrome on an iPhone may give the one of the whole screen. So it can only make --safe
+// smaller, and never by more than a bar takes.
 function measure() {
-  const zoomed = (window.visualViewport?.scale ?? 1) > 1.01, below = width && scrollY > scene.offsetHeight - innerHeight * 2.2;
-  if (!matchMedia("(hover: none)").matches || zoomed || below) return;
-  if (width !== innerWidth) {
-    const read = (unit) => { probe.style.height = unit; return probe.offsetHeight; };
-    [width, tall, short] = [innerWidth, read("100lvh"), read("100svh")];
-    probe.style.height = "var(--full)";
-  }
-  const high = Math.max(tall, innerHeight), low = Math.min(short, innerHeight);
-  if (high === tall && low === short) return;
-  [tall, short] = [high, low];
-  root.style.setProperty("--full", `${high}px`);
-  root.style.setProperty("--safe", `${low}px`);
+  if (!matchMedia("(hover: none)").matches || (window.visualViewport?.scale ?? 1) > 1.01) return;
+  const read = (height) => { probe.style.height = height; return probe.offsetHeight; };
+  root.style.removeProperty("--safe");
+  const full = read("var(--full)"), safe = read("var(--safe)"), seen = window.visualViewport?.height ?? innerHeight;
+  probe.style.height = "var(--full)";
+  smallest = width === innerWidth ? Math.min(smallest, safe, seen) : Math.min(safe, seen);
+  width = innerWidth;
+  if (smallest < safe && smallest > full * 0.8) root.style.setProperty("--safe", `${Math.round(smallest)}px`);
 }
+let width = 0, smallest = Infinity;
 addEventListener("resize", measure, { passive: true });
 measure();
 

@@ -29,8 +29,8 @@
 }
 .setup-motion {
   position: absolute;
-  right: 1.6rem;
-  bottom: calc(var(--r) + var(--bar) * .7 + 1rem);
+  left: -3.8rem;
+  bottom: calc(var(--r) + 1rem);
   background: rgb(23 22 27/.6);
   color: #fff;
 }
@@ -429,14 +429,11 @@
     transform: translate(calc(350 * var(--u)), calc(98 * var(--u)));
   }
 }
-/* Next to the iPhone where there is room for it, and on its empty part where there is not. */
-@media (min-width: 821px) {
-  .setup-motion {
-    right: auto;
-    left: -3.8rem;
-  }
-}
+/* On a phone there is no room next to the iPhone, and the button at the top of the page does the same. */
 @media (max-width: 820px) {
+  .setup-motion {
+    display: none;
+  }
   .setup .say {
     padding: 0;
   }

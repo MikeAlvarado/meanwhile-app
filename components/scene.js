@@ -1,14 +1,14 @@
 // The first screen follows the scroll. Most browsers do it by themselves, and --p is for the others.
 import { $, $$, paused, still, words } from "./page.js";
 
-const scene = $(".scene"), numbers = $$(".orb-number"), name = $(".orb-sun .orb-name"), alone = CSS.supports("animation-timeline: view()");
+const scene = $(".scene"), stage = $(".stage"), numbers = $$(".orb-number"), name = $(".orb-sun .orb-name"), alone = CSS.supports("animation-timeline: view()");
 // How many days there are at each part of the way.
 const stops = [[0, 1], [0.08, 1], [0.64, 7], [1, 7]];
 let asked = false, days = 0;
 
 function follow() {
   asked = false;
-  const part = Math.min(0.9999, Math.max(0, scrollY / (scene.offsetHeight - innerHeight)));
+  const part = Math.min(0.9999, Math.max(0, scrollY / (scene.offsetHeight - stage.offsetHeight)));
   if (!alone) scene.style.setProperty("--p", part.toFixed(4));
   // The sea and the stars rest once the next section begins to come over them.
   scene.classList.toggle("is-late", part > 0.73);

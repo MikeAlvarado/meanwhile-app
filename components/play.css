@@ -511,8 +511,8 @@
     vertical-align: top;
   }
   .play .show {
-    flex: 0 1 auto;
-    height: min(50rem, calc(var(--room) - 10.2rem));
+    flex: 1 1 0;
+    max-height: 50rem;
   }
   .play-phone {
     height: 100%;

@@ -15,10 +15,10 @@
 .home main::after {
   content: "";
   display: block;
-  height: var(--full);
+  height: calc(var(--full) - var(--r));
 }
 .home .end {
-  margin-top: calc(0px - var(--full) - var(--r));
+  margin-top: calc(0px - var(--full));
 }
 .end>.sky {
   z-index: -2;

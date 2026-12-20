@@ -47,8 +47,12 @@
   }
 }
 @media (max-width: 350px) {
-  .nav-links .motion {
-    display: none;
+  .nav {
+    gap: .5rem;
+    font-size: .85rem;
+  }
+  .nav-links {
+    gap: .55rem;
   }
 }
 @media (prefers-contrast: more) {

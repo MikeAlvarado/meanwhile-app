@@ -19,7 +19,10 @@
 .band>.wrap {
   height: 100%;
   display: flex;
-  padding-block: calc(var(--air) + var(--bar) * .3) calc(var(--r) + var(--foot) + var(--bar) * .7);
+  padding-block: var(--air) calc(var(--r) + var(--foot) + var(--bar));
+  /* When the bars get small everything goes down a little, to share the place they leave. */
+  translate: 0 calc((min(100dvh, var(--full)) - var(--safe)) * .3);
+  transition: translate .4s var(--out);
 }
 .band>.wrap>* {
   pointer-events: auto;

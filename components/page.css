@@ -20,10 +20,11 @@
   --system: -apple-system, BlinkMacSystemFont, "Mona Sans", sans-serif;
   --r: clamp(2.6rem, 5.2vw, 5rem);
 }
-/* A phone has two heights: --full with the small bars of the browser, and --safe with the large ones. */
+/* A phone has two heights: --full with the small bars of the browser, and --safe with the large ones. What has to be seen
+   takes the place of --safe, so it fits with both. */
 :root {
-  --full: 100lvh;
-  --safe: 100svh;
+  --full: 100vh;
+  --safe: min(100svh, 100vh);
   --bar: calc(var(--full) - var(--safe));
 }
 /* --smooth is the spring of iOS, as the app uses it. It takes 0.7 seconds, and its last part is too small to see. */
