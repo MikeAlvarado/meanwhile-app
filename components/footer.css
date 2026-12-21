@@ -1,4 +1,6 @@
-/* The page ends at night, with the moon of tonight over the land. */
+/* The page ends at night, with the moon of tonight over the land. A browser on a phone may show less of it than it is tall,
+   and only its lower part is sure to be seen at the end of the page, so there the words sit right over the moon and what
+   is left above them is sky. */
 .end {
   --low: clamp(8.5rem, 24svh, 19rem);
   position: relative;
@@ -69,7 +71,12 @@
 }
 @media (max-width: 820px) {
   .end {
-    --low: clamp(12.5rem, 33svh, 18rem);
+    --ground: clamp(6.5rem, var(--safe) * .2, 8.5rem);
+    --moon: clamp(7.4rem, var(--safe) * .22, 10.5rem);
+    --low: calc(var(--ground) * .6 + var(--moon) + clamp(1.4rem, var(--safe) * .05, 2.8rem));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     text-align: center;
     padding-top: clamp(2.6rem, 7svh, 5rem);
   }
@@ -93,11 +100,24 @@
   .end>.moon {
     right: auto;
     left: 50%;
-    width: 8.6rem;
-    margin-left: -4.3rem;
-    bottom: calc(var(--low) - 9rem);
+    width: var(--moon);
+    margin-left: calc(var(--moon) / -2);
+    bottom: calc(var(--ground) * .6);
   }
   .end-land {
-    height: 8.5rem;
+    height: var(--ground);
+  }
+}
+/* On a short phone the words come closer together, so that with the moon they still fit in what is seen. */
+@media (max-width: 820px) and (max-height: 620px) {
+  .end {
+    --moon: clamp(6.6rem, var(--safe) * .2, 10.5rem);
+    --low: calc(var(--ground) * .6 + var(--moon) + 1.1rem);
+  }
+  .end .chip {
+    margin: 1rem 0 .5rem;
+  }
+  .end-notes {
+    margin-top: .4rem;
   }
 }

@@ -112,6 +112,27 @@ const keyboard = (width, height) => async (page) => {
   say(`keyboard at ${width}x${height}, ${total} things`, problems);
 };
 
+/** At the end of a page on a phone its words are all in sight, over the moon, also when the browser shows less than the end is tall. */
+const last = (sizes) => async (page) => {
+  const problems = [];
+  for (const path of ["", "es/", "privacy/"]) for (const [width, height, full = height, safe = height] of sizes) {
+    await page.open(`${SITE}/${path}`, width, height);
+    await page.js(`document.head.append(Object.assign(document.createElement('style'), { textContent: ':root { --full: ${full}px !important; --safe: ${safe}px !important }' }))`);
+    await sleep(300);
+    await page.js("scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })");
+    await sleep(1300);
+    const [top, bottom, moon, end] = await page.js(`(() => {
+      const words = [...document.querySelectorAll('.end .wrap > *')].map((one) => one.getBoundingClientRect()), box = (one) => one.getBoundingClientRect();
+      return [Math.min(...words.map((b) => b.top)), Math.max(...words.map((b) => b.bottom)), box(document.querySelector('.end > .moon')).top, box(document.querySelector('.end')).bottom];
+    })()`);
+    const name = `/${path} at ${width}x${height}${full === height ? "" : ` (${full} tall)`}`;
+    if (top < 8) problems.push(`${name}: the words begin above the screen (${Math.round(top)})`);
+    if (bottom > moon - 8) problems.push(`${name}: the words reach the moon (${Math.round(bottom)} > ${Math.round(moon)})`);
+    if (Math.abs(end - height) > 1) problems.push(`${name}: the end does not touch the bottom (${Math.round(end)})`);
+  }
+  say(`the end of the page at ${sizes.length} sizes`, problems);
+};
+
 /** The iPhones, the dial and the button that stops the motion. */
 const touch = (lang) => async (page) => {
   await page.open(`${SITE}/${lang}`, 1440, 900);
@@ -119,9 +140,10 @@ const touch = (lang) => async (page) => {
   const go = async (id) => { await jump(page, starts[ids.indexOf(id)]); await sleep(1300); };
   const is = async (name, test) => { if (!(await page.js(test))) problems.push(name); };
   const phone = "document.querySelector('#play-phone').dataset", step = "document.querySelector('.ask-step').textContent", steps = "JSON.parse(document.querySelector('#words').textContent).ask.steps";
-  await page.click("header [data-motion]");
+  await go("setup");
+  await page.click("[data-motion]");
   await is("the motion stops", "document.documentElement.hasAttribute('data-paused') && getComputedStyle(document.querySelector('.stage .wave')).animationPlayState === 'paused'");
-  await page.click("header [data-motion]");
+  await page.click("[data-motion]");
   await go("hours");
   const hour = await page.js("document.querySelector('[data-hour=from]').textContent");
   await page.click("[data-end=from] circle");
@@ -146,7 +168,7 @@ const touch = (lang) => async (page) => {
   say(`touch in ${lang || "en/"}`, problems);
 };
 
-const checks = [first([...PHONES, [640, 360], [768, 1024]]), first(OTHERS.slice(1).concat([[1440, 900]])), wrongHeight, sections(PHONES.slice(0, 2)), sections(PHONES.slice(2)), sections(OTHERS.slice(0, 3)), sections(OTHERS.slice(3)), keyboard(1280, 720), keyboard(402, 758), touch(""), touch("es/")];
+const checks = [last([...PHONES, [402, 757, 874, 682], [768, 1024]]), first([...PHONES, [640, 360], [768, 1024]]), first(OTHERS.slice(1).concat([[1440, 900]])), wrongHeight, sections(PHONES.slice(0, 2)), sections(PHONES.slice(2)), sections(OTHERS.slice(0, 3)), sections(OTHERS.slice(3)), keyboard(1280, 720), keyboard(402, 758), touch(""), touch("es/")];
 // Four at a time, so that the computer has room for each one.
 await Promise.all([0, 1, 2, 3].map(async () => {
   for (let check = checks.pop(); check; check = checks.pop()) {

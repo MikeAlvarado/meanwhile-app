@@ -22,9 +22,6 @@
 .nav-links a:hover {
   text-decoration: underline;
 }
-.nav-links .motion {
-  margin-right: -.6rem;
-}
 .brand {
   display: flex;
   align-items: center;

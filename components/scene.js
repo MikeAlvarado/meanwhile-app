@@ -69,4 +69,4 @@ if (!still.matches) setInterval(() => {
     line.replaceChildren(first, document.createElement("br"), second);
     line.classList.remove("is-out");
   }, 320);
-}, 2600);
+}, 4200);
