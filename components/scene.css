@@ -1,24 +1,29 @@
-/* The first screen stays in place while the days go by: every step follows the scroll. It takes 245vh for the seven days,
-   about a third of a screen for each, and 100vh for the next band to come over them. */
+/* The first screen stays in place while the days go by: every step follows the scroll. It takes 2.45 screens for the seven
+   days, about a third of a screen for each, and one screen for the next band to come over them. What has to be seen is
+   placed on --safe, the height a phone shows with its bars; below it there is only more land. */
 .home {
   --tint: #FFD9C2;
 }
 .scene {
   --p: 0;
-  --sun-from: 18vh;
-  --sun-to: 80vh;
-  --land-from: 77vh;
-  --land-from-step: 6vh;
-  --land-to: 60vh;
-  --land-to-step: 5.8vh;
+  --S: var(--safe);
+  --d: min(27vw, var(--S) * .52);
+  --rest: calc(var(--S) * .44);
+  --sun-from: calc(var(--S) * .18);
+  --sun-to: calc(var(--S) * .8);
+  --land-from: calc(var(--S) * .77);
+  --land-from-step: calc(var(--S) * .06);
+  --land-to: calc(var(--S) * .6);
+  --land-to-step: calc(var(--S) * .058);
+  --text-end: 55%;
   position: relative;
-  height: 445vh;
+  height: calc(var(--full) * 4.45);
   view-timeline: --day block;
 }
 .stage {
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: var(--full);
   overflow: hidden;
   contain: strict;
   isolation: isolate;
@@ -70,12 +75,23 @@
     opacity: 1;
   }
 }
+.probe {
+  position: absolute;
+  width: 0;
+  height: var(--safe);
+  visibility: hidden;
+}
+/* The clouds never pass behind words. On a wide screen they live to the right of them, and scene.js says where that is. */
+@media (min-width: 821px) {
+  .stage>.sky-clouds {
+    mask-image: linear-gradient(90deg, #0000 var(--text-end), #000 calc(var(--text-end) + 8vw));
+  }
+}
 /* The sun and the moon, with the days in a row. */
 .orb {
-  --d: min(27vw, 52vh);
   position: absolute;
   left: 71%;
-  top: 44%;
+  top: var(--rest);
   width: var(--d);
   height: var(--d);
   margin: calc(var(--d) * -.5) 0 0 calc(var(--d) * -.5);
@@ -112,6 +128,13 @@
 .orb-days {
   animation-name: many;
   padding-bottom: calc(var(--d) * .07);
+}
+/* The sun takes its days with it when it sets, so that no half number is left over the land. */
+.is-cramped .orb-text {
+  visibility: hidden;
+}
+.orb-sun .orb-days {
+  animation-name: many-sun;
 }
 .orb-number {
   font-size: calc(var(--d) * .44);
@@ -161,6 +184,17 @@
     opacity: 1;
   }
 }
+@keyframes many-sun {
+  0%, 6% {
+    opacity: 0;
+  }
+  8%, 31% {
+    opacity: 1;
+  }
+  34%, 100% {
+    opacity: 0;
+  }
+}
 .stage .layer {
   top: 0;
   animation-name: rise;
@@ -178,7 +212,7 @@
 .hero {
   position: absolute;
   inset: 0;
-  padding-top: clamp(6.5rem, 15vh, 11rem);
+  padding-top: clamp(6.5rem, var(--S) * .15, 11rem);
   animation-name: leave;
 }
 .hero h1 {
@@ -230,7 +264,7 @@
 }
 .caption {
   position: absolute;
-  top: clamp(6rem, 15vh, 10rem);
+  top: clamp(6rem, var(--S) * .15, 10rem);
   max-width: min(52rem, 54vw);
 }
 .caption-1 {
@@ -241,7 +275,26 @@
   color: var(--cream);
 }
 .caption h2.display {
-  font-size: clamp(2.3rem, min(4.7vw, 9.5vh), 5.2rem);
+  font-size: clamp(2.3rem, min(4.7vw, var(--S) * .095), 5.2rem);
+}
+/* On a wide screen the words end before the sun, in both languages. Their longest lines are "Instagram" and "pueden
+   esperar.", 5.33 and 8.24 times as wide as the type is high. */
+@media (min-width: 821px) {
+  .scene {
+    --column: calc(71vw - var(--d) / 2 - 2.5rem - max(0px, (100vw - 92rem) / 2) - clamp(1.2rem, 5vw, 5rem));
+  }
+  .hero h1.display {
+    font-size: min(clamp(3rem, 8.4vw, 8.6rem), var(--column) / 5.5);
+  }
+  :lang(es) .hero h1.display {
+    font-size: min(clamp(3rem, 8.4vw, 8.6rem), var(--column) / 8.4);
+  }
+  .hero-lead {
+    max-width: min(36ch, var(--column));
+  }
+  .caption {
+    max-width: min(52rem, 54vw, var(--column));
+  }
 }
 .caption p {
   margin-top: 1.1rem;
@@ -305,22 +358,36 @@
     transform: translateY(5px);
   }
 }
+/* On a phone the words are above the sun. scene.js measures where they end (--free) and gives the sun the room they leave
+   above three bands of land; these sizes are for when it does not run. */
 @media (max-width: 820px) {
   .scene {
-    --sun-from: 14vh;
-    --sun-to: 70vh;
-    --land-from: 79vh;
-    --land-to: 69vh;
-    --land-to-step: 4.6vh;
+    --free: calc(var(--S) * .5);
+    --d: min(68vw, var(--S) * .36);
+    --rest: calc(var(--S) * .57);
+    --sun-from: calc(var(--S) * .14);
+    --sun-to: calc(var(--S) * .7);
+    --land-from: calc(var(--S) * .79);
+    --land-from-step: calc(var(--S) * .05);
+    --land-to: calc(var(--S) * .7);
+    --land-to-step: calc(var(--S) * .046);
   }
   .orb {
-    --d: min(68vw, 36vh);
     left: 50%;
-    top: 57%;
+  }
+  /* The clouds pass under the words and behind the sun. */
+  .stage .cloud-a {
+    top: calc(var(--free) + .5rem);
+  }
+  .stage .cloud-b {
+    top: calc(var(--free) + 6.5rem);
+  }
+  .stage .cloud-c {
+    top: calc(var(--free) + 3.6rem);
   }
   .hero {
     text-align: center;
-    padding-top: clamp(5.6rem, 13vh, 8rem);
+    padding-top: clamp(5.6rem, var(--S) * .13, 8rem);
   }
   .hero h1 {
     margin-inline: auto;
@@ -340,7 +407,7 @@
     inset-inline: 1.2rem;
     max-width: none;
     text-align: center;
-    top: clamp(5rem, 12vh, 8rem);
+    top: clamp(5rem, var(--S) * .12, 8rem);
   }
   .caption h2.display {
     font-size: min(2.2rem, 8.2vw);
@@ -353,11 +420,9 @@
 /* On a short phone the words need the place of the sun, so it waits behind the land until they leave. */
 @media (max-width: 820px) and (max-height: 660px) {
   .scene {
-    --sun-from: 34vh;
-  }
-  .orb {
-    --d: min(60vw, 31vh);
-    top: 62%;
+    --sun-from: calc(var(--S) * .34);
+    --d: min(60vw, var(--S) * .31);
+    --rest: calc(var(--S) * .62);
   }
   .hero-lead {
     font-size: 1rem;
@@ -366,13 +431,22 @@
 /* A low and wide window, such as a phone on its side. */
 @media (max-height: 560px) and (min-width: 560px) {
   .hero h1.display, .caption h2.display {
-    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-size: min(clamp(2rem, 6vw, 3.4rem), var(--column, 100vw) / 5.5);
+  }
+  :lang(es) .hero h1.display {
+    font-size: min(clamp(2rem, 6vw, 3.4rem), var(--column, 100vw) / 8.4);
   }
   .hero {
-    padding-top: 5rem;
+    padding-top: 4.6rem;
   }
   .hero-lead {
-    margin: .8rem 0;
+    max-width: min(52ch, var(--column, 52ch));
+    margin-block: .6rem .9rem;
+    font-size: 1rem;
+  }
+  /* Wide enough for "pueden esperar." on one line. */
+  :lang(es) .hero-line {
+    min-height: 1.92em;
   }
   .cue {
     display: none;

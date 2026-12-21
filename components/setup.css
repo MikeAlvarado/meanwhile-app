@@ -1,7 +1,7 @@
 /* The iPhone that sets a limit by itself. Only its upper part shows, and the next band covers where it is cut. One turn
    takes 13 seconds: every piece has the same clock, so each step waits for the one before. */
 .band.setup {
-  margin-top: -100vh;
+  margin-top: calc(var(--full) * -1);
 }
 .setup>.wrap {
   padding-bottom: 0;

@@ -62,6 +62,38 @@ const wrongHeight = async (page) => {
   say("a wrong height of the window", problems);
 };
 
+/** The first screen, in both languages: the words, the sun with its words, the land and the arrow each have their place, and
+    no cloud passes behind words. */
+const first = (sizes) => async (page) => {
+  const problems = [];
+  for (const lang of ["", "es/"]) for (const [width, height, full = height, safe = height] of sizes) {
+    await page.open(`${SITE}/${lang}`, width, height);
+    await page.js(`document.head.append(Object.assign(document.createElement('style'), { textContent: ':root { --full: ${full}px !important; --safe: ${safe}px !important }' }))`);
+    await sleep(1500);
+    const at = await page.js(`(() => {
+      const range = document.createRange(), plain = ({ top, bottom, left, right, height }) => ({ top, bottom, left, right, height }), box = (one) => plain(one.getBoundingClientRect()), text = (one) => { range.selectNodeContents(one); return plain(range.getBoundingClientRect()); };
+      const words = ['.hero-line', '.hero-lead', '.hero .chip'].map((query) => text(document.querySelector(query))), cue = box(document.querySelector('.cue')), layers = [...document.querySelectorAll('.stage .layer')].map(box);
+      return { bottom: Math.max(...words.map((one) => one.bottom)), right: Math.max(...words.map((one) => one.right)), sun: box(document.querySelector('.orb-sun')), told: text(document.querySelector('.orb-first')),
+        land: box(document.querySelector('.stage .wave')).top, third: layers[2].top, cue: cue.height ? cue : null, clouds: [...document.querySelectorAll('.stage .cloud')].map((one) => box(one).top),
+        end: parseFloat(getComputedStyle(document.querySelector('.stage .sky-clouds')).maskImage.match(/rgba?\\([^)]*\\) ([\\d.]+)px/)?.[1] ?? 0) };
+    })()`), name = `${lang || "en/"} ${width}x${height}${full === safe ? "" : " with bars"}`, round = (value) => Math.round(value);
+    if (at.land < at.bottom + 4) problems.push(`${name}: the land is over the words (${round(at.land - at.bottom)})`);
+    if (width <= 820) {
+      const shown = at.sun.top < at.land;
+      if (shown && at.sun.top < at.bottom + 8) problems.push(`${name}: the sun is over the words (${round(at.sun.top - at.bottom)})`);
+      if (shown && at.told.bottom > at.land) problems.push(`${name}: the land is over the words of the sun (${round(at.land - at.told.bottom)})`);
+      if (shown && at.cue && at.cue.top < at.told.bottom + 8) problems.push(`${name}: the arrow is over the words of the sun`);
+      if (at.cue && at.cue.bottom > safe - 8) problems.push(`${name}: the arrow is under the bars (${round(safe - at.cue.bottom)})`);
+      if (at.third > safe) problems.push(`${name}: less than three bands of land in sight`);
+      if (at.clouds.some((top) => top < at.bottom)) problems.push(`${name}: a cloud passes behind the words`);
+    } else {
+      if (at.sun.top < at.bottom && at.sun.left < at.right + 16) problems.push(`${name}: the words reach the sun (${round(at.sun.left - at.right)})`);
+      if (at.end < at.right) problems.push(`${name}: a cloud passes behind the words (${round(at.end)} < ${round(at.right)})`);
+    }
+  }
+  say(`the first screen at ${sizes.length} sizes`, problems);
+};
+
 /** The Tab key, forward and back: what has the focus is in sight, on top and with a ring. */
 const keyboard = (width, height) => async (page) => {
   await page.open(`${SITE}/`, width, height);
@@ -114,7 +146,7 @@ const touch = (lang) => async (page) => {
   say(`touch in ${lang || "en/"}`, problems);
 };
 
-const checks = [wrongHeight, sections(PHONES.slice(0, 2)), sections(PHONES.slice(2)), sections(OTHERS.slice(0, 3)), sections(OTHERS.slice(3)), keyboard(1280, 720), keyboard(402, 758), touch(""), touch("es/")];
+const checks = [first([...PHONES, [640, 360], [768, 1024]]), first(OTHERS.slice(1).concat([[1440, 900]])), wrongHeight, sections(PHONES.slice(0, 2)), sections(PHONES.slice(2)), sections(OTHERS.slice(0, 3)), sections(OTHERS.slice(3)), keyboard(1280, 720), keyboard(402, 758), touch(""), touch("es/")];
 // Four at a time, so that the computer has room for each one.
 await Promise.all([0, 1, 2, 3].map(async () => {
   for (let check = checks.pop(); check; check = checks.pop()) {
