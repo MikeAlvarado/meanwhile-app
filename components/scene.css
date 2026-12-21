@@ -231,13 +231,13 @@
   max-width: 36ch;
   margin: 1.6rem 0 1.8rem;
 }
-.js .hero :is(.hero-line,.hero-lead,.chip) {
+.js .hero :is(.hero-line,.hero-lead,.store) {
   animation: enter 1.1s var(--out) .05s backwards;
 }
 .js .hero .hero-lead {
   animation-delay: .17s;
 }
-.js .hero .chip {
+.js .hero .store {
   animation-delay: .27s;
 }
 @keyframes enter {
@@ -400,7 +400,7 @@
   :lang(es) .hero-line {
     min-height: 2.88em;
   }
-  .hero .chip {
+  .hero .store {
     font-size: 1rem;
   }
   .caption {

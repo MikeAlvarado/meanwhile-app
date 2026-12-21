@@ -62,7 +62,7 @@ days = now;
 numbers.forEach((number) => { number.textContent = now; });
 name.textContent = now === 1 ? words.scene.day : words.scene.days;
 }
-const chip = $(".hero .chip"), probe = stage.appendChild(Object.assign(document.createElement("div"), { className: "probe" })), wide = matchMedia("(min-width: 821px)");
+const chip = $(".hero .store"), probe = stage.appendChild(Object.assign(document.createElement("div"), { className: "probe" })), wide = matchMedia("(min-width: 821px)");
 const PLACES = ["free", "d", "rest", "sun-from", "land-from", "land-to", "text-end"];
 function place() {
 const S = probe.offsetHeight, rem = parseFloat(getComputedStyle(document.documentElement).fontSize), at = {}, free = chip.offsetTop + chip.offsetHeight, wave = 2.5 * rem;
@@ -70,7 +70,7 @@ if (wide.matches) {
 const range = document.createRange();
 scene.classList.remove("is-cramped");
 at["land-from"] = Math.max(S * 0.77, free + wave);
-at["text-end"] = Math.max(...$$(".hero-line, .hero-lead, .hero .chip, .caption h2, .caption p").map((one) => { range.selectNodeContents(one); return range.getBoundingClientRect().right; })) + rem;
+at["text-end"] = Math.max(...$$(".hero-line, .hero-lead, .hero .store, .caption h2, .caption p").map((one) => { range.selectNodeContents(one); return range.getBoundingClientRect().right; })) + rem;
 } else {
 const cap = Math.max(...$$(".caption").map((one) => one.offsetTop + one.offsetHeight));
 const step = S * 0.05, low = S - 2.6 * step, normal = Math.min(innerWidth * 0.68, S * 0.36, 24 * rem);

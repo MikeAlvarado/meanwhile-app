@@ -25,9 +25,10 @@
 .end>.sky {
   z-index: -2;
 }
-.end .chip {
+.end .store {
   margin: 2.2rem 0 clamp(2rem, 5vw, 4rem);
-  background: rgb(255 255 255/.14);
+  color: #0b0b0f;
+  background: #fff;
 }
 .end-links {
   display: flex;
@@ -83,7 +84,7 @@
   .end h2.display {
     font-size: clamp(1.9rem, min(10.2vw, 6.1svh), 3.6rem);
   }
-  .end .chip {
+  .end .store {
     margin: 1.3rem 0 1rem;
   }
   .end-links {
@@ -114,7 +115,7 @@
     --moon: clamp(6.6rem, var(--safe) * .2, 10.5rem);
     --low: calc(var(--ground) * .6 + var(--moon) + 1.1rem);
   }
-  .end .chip {
+  .end .store {
     margin: 1rem 0 .5rem;
   }
   .end-notes {

@@ -21,7 +21,7 @@ function follow() {
 }
 // The words decide where the sky is free. The land starts under them. On a phone the sun goes between them and the land with
 // its own words in sight, or waits behind the land when there is no room; on a wide screen the clouds stay to their right.
-const chip = $(".hero .chip"), probe = stage.appendChild(Object.assign(document.createElement("div"), { className: "probe" })), wide = matchMedia("(min-width: 821px)");
+const chip = $(".hero .store"), probe = stage.appendChild(Object.assign(document.createElement("div"), { className: "probe" })), wide = matchMedia("(min-width: 821px)");
 const PLACES = ["free", "d", "rest", "sun-from", "land-from", "land-to", "text-end"];
 function place() {
   const S = probe.offsetHeight, rem = parseFloat(getComputedStyle(document.documentElement).fontSize), at = {}, free = chip.offsetTop + chip.offsetHeight, wave = 2.5 * rem;
@@ -29,7 +29,7 @@ function place() {
     const range = document.createRange();
     scene.classList.remove("is-cramped");
     at["land-from"] = Math.max(S * 0.77, free + wave);
-    at["text-end"] = Math.max(...$$(".hero-line, .hero-lead, .hero .chip, .caption h2, .caption p").map((one) => { range.selectNodeContents(one); return range.getBoundingClientRect().right; })) + rem;
+    at["text-end"] = Math.max(...$$(".hero-line, .hero-lead, .hero .store, .caption h2, .caption p").map((one) => { range.selectNodeContents(one); return range.getBoundingClientRect().right; })) + rem;
   } else {
     const cap = Math.max(...$$(".caption").map((one) => one.offsetTop + one.offsetHeight));
     const step = S * 0.05, low = S - 2.6 * step, normal = Math.min(innerWidth * 0.68, S * 0.36, 24 * rem);

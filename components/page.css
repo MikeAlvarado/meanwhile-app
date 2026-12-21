@@ -173,3 +173,41 @@ h2.display {
     transition: none!important;
   }
 }
+
+/* The one way out of the page: to the App Store. Black like the badge of Apple, and it gives way under a finger. */
+.store {
+  /* Above the sky and the land that move behind it, so a finger or the keyboard always reaches it. */
+  position: relative;
+  z-index: 2;
+  /* The words over the sky let a finger through to scroll. This one catches it. */
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 3rem;
+  border-radius: 99px;
+  padding: .75em 1.4em .75em 1.2em;
+  font-weight: 700;
+  color: #fff;
+  background: #0b0b0f;
+  text-decoration: none;
+  box-shadow: 0 .6rem 1.6rem rgb(16 8 60/.28), inset 0 0 0 1px rgb(255 255 255/.14);
+  transition: transform 160ms var(--out), box-shadow 160ms var(--out);
+}
+.store-apple {
+  width: 1.05em;
+  height: 1.25em;
+  margin-top: -.15em;
+}
+.store:active {
+  transform: scale(.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .store:hover {
+    box-shadow: 0 .9rem 2.2rem rgb(16 8 60/.36), inset 0 0 0 1px rgb(255 255 255/.22);
+  }
+}
+.store:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}

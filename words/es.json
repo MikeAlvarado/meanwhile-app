@@ -25,7 +25,6 @@
     ],
     "waits": "puede esperar.",
     "lead": "Bloquéalas mientras un Enfoque está activado. El resto del día, ábrelas solo las veces que tú decidas.",
-    "soon": "Muy pronto en la App Store",
     "scroll": "Desliza",
     "begins": "Hoy empieza\nel gran cambio",
     "day": "día seguido",
@@ -39,7 +38,9 @@
         "title": "No es\nmientras tanto.\nEs tu vida.",
         "text": "Las horas en el celular también son horas de tu vida."
       }
-    ]
+    ],
+    "store": "Descárgala en la App Store",
+    "storeUrl": "https://apps.apple.com/mx/app/meanwhile-focus-blocker/id6848833998"
   },
   "setup": {
     "title": "Elige una app.\nPon un límite.",

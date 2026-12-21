@@ -25,7 +25,6 @@
     ],
     "waits": "can wait.",
     "lead": "Block them while a Focus is on. The rest of the day, open them only as many times as you decide.",
-    "soon": "Coming soon to the App Store",
     "scroll": "Scroll",
     "begins": "The big change\nstarts today",
     "day": "day in a row",
@@ -39,7 +38,9 @@
         "title": "It’s not\nmeanwhile.\nIt’s your life.",
         "text": "The hours on your phone are hours of it too."
       }
-    ]
+    ],
+    "store": "Download on the App Store",
+    "storeUrl": "https://apps.apple.com/us/app/meanwhile-focus-blocker/id6848833998"
   },
   "setup": {
     "title": "Pick an app.\nSet a limit.",

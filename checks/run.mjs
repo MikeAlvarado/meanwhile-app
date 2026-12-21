@@ -72,7 +72,7 @@ const first = (sizes) => async (page) => {
     await sleep(1500);
     const at = await page.js(`(() => {
       const range = document.createRange(), plain = ({ top, bottom, left, right, height }) => ({ top, bottom, left, right, height }), box = (one) => plain(one.getBoundingClientRect()), text = (one) => { range.selectNodeContents(one); return plain(range.getBoundingClientRect()); };
-      const words = ['.hero-line', '.hero-lead', '.hero .chip'].map((query) => text(document.querySelector(query))), cue = box(document.querySelector('.cue')), layers = [...document.querySelectorAll('.stage .layer')].map(box);
+      const words = ['.hero-line', '.hero-lead', '.hero .store'].map((query) => text(document.querySelector(query))), cue = box(document.querySelector('.cue')), layers = [...document.querySelectorAll('.stage .layer')].map(box);
       return { bottom: Math.max(...words.map((one) => one.bottom)), right: Math.max(...words.map((one) => one.right)), sun: box(document.querySelector('.orb-sun')), told: text(document.querySelector('.orb-first')),
         land: box(document.querySelector('.stage .wave')).top, third: layers[2].top, cue: cue.height ? cue : null, clouds: [...document.querySelectorAll('.stage .cloud')].map((one) => box(one).top),
         end: parseFloat(getComputedStyle(document.querySelector('.stage .sky-clouds')).maskImage.match(/rgba?\\([^)]*\\) ([\\d.]+)px/)?.[1] ?? 0) };
