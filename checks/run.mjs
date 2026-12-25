@@ -152,7 +152,7 @@ const touch = (lang) => async (page) => {
   await go("ask");
   await page.click("#ask-phone [data-app]"); await is("the app asks", `${step} === ${steps}.ask`);
   await page.click("#ask-phone button:nth-child(2)"); await is("it asks twice", `${step} === ${steps}.sure`);
-  await page.click("#ask-phone .is-main"); await is("the app opens", `${step} === ${steps}.open`);
+  await page.click("#ask-phone button:nth-child(2)"); await is("the app opens", `${step} === ${steps}.open`);
   await sleep(8600); await is("the app closes by itself and the iPhone is at home", `${step} === ${steps}.over && !!document.querySelector('#ask-phone .ask-home')`);
   await go("play"); await sleep(900);
   await is("the Focus turns on by itself", `${phone}.focus === 'on'`);

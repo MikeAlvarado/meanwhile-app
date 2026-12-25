@@ -262,10 +262,10 @@ const leave = () => show(home, "left");
 function ask() {
 if (used >= MOST) return shield(text.up, text.upText, [[text.ok, () => { used = 3; show(home, "home"); }]], "up");
 const last = used > 3 ? text.now : text.before;
-shield(fill(text.use, { n: used + 1 }), fill(text.opened, { k: used, m: last }), [[text.notNow, leave], [text.want, sure]], "ask");
+shield(fill(text.use, { n: 20 - used }), fill(text.opened, { k: used, m: last }), [[text.notNow, leave], [text.want, sure]], "ask");
 }
 function sure() {
-shield(text.one, fill(text.cost, { l: 20 - used - 1 }), [[text.go, open], [text.notNow, leave]], "sure");
+shield(fill(text.one, { n: 20 - used }), fill(text.cost, { l: 20 - used - 1 }), [[text.notNow, leave], [text.go, open]], "sure");
 }
 function open() {
 used += 1;
