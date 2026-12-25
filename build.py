@@ -16,20 +16,21 @@ from components.privacy import privacy
 from components.rest import rest
 from components.scene import scene
 from components.setup import setup
+from components.ways import rules, ways
 
 HERE = pathlib.Path(__file__).parent
 PARTS, OUT = HERE / "components", HERE / "docs"
 MAIL = "miguel_l06@hotmail.com"
 
 # The sections of the first page, in the order they appear.
-BANDS = [setup, hours, ask, hour, days, rest, privacy, play]
+BANDS = [setup, ways, hours, ask, hour, days, rest, privacy, play]
 # The styles and the scripts of each kind of page. What comes first is what the others build on.
 STYLES = {
-    "home": ["page", "motion", "nav", "sky", "land", "week", "band", "bars", "scene", "phone", "setup", "hours", "ask", "hour", "days", "rest", "play", "footer"],
+    "home": ["page", "motion", "nav", "sky", "land", "week", "band", "bars", "scene", "phone", "setup", "ways", "hours", "ask", "hour", "days", "rest", "play", "footer"],
     "text": ["page", "motion", "nav", "sky", "land", "band", "footer", "article", "colors"],
 }
 SCRIPTS = {
-    "home": ["page", "motion", "reveal", "sky", "scene", "band", "bars", "play", "ask", "hours", "hour"],
+    "home": ["page", "motion", "reveal", "sky", "scene", "band", "bars", "play", "ways", "ask", "hours", "hour"],
     "text": ["page", "motion", "reveal", "sky", "colors"],
 }
 
@@ -86,8 +87,9 @@ def text_page(t, other, files, name, text):
 
 
 def main(app):
+    made = {"home": rules(words("en")), "text": ""}
     files = {kind: {
-        "css": write(f"{kind}.css", minified("".join((PARTS / f"{name}.css").read_text() for name in STYLES[kind]))),
+        "css": write(f"{kind}.css", minified("".join((PARTS / f"{name}.css").read_text() for name in STYLES[kind]) + made[kind])),
         "js": write(f"{kind}.js", bundled(SCRIPTS[kind])),
     } for kind in STYLES}
     both = {lang: words(lang) for lang in ("en", "es")}

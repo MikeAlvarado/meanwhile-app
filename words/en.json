@@ -62,6 +62,50 @@
     "opens": "10 opens a day, 10 minutes each",
     "atMost": "At most 1 hour a day"
   },
+  "ways": {
+    "title": "Three ways\nto block.",
+    "text": "Use one, or all three together.",
+    "label": "Three ways to block",
+    "opens": {
+      "name": "Limit opens",
+      "text": "A few times a day, a few minutes each time.",
+      "closed": "The app is blocked",
+      "open": "Open {n} of 6",
+      "leaves": "Open 4: you leave, the time goes on",
+      "spent": "None left until tomorrow",
+      "again": "A new day, and 6 again",
+      "times": [
+        "8:30",
+        "11:00",
+        "2:00",
+        "5:00",
+        "7:30",
+        "9:30"
+      ],
+      "picture": "A day with 6 opens of 10 minutes, from 8:30 AM to 9:30 PM. Between them the app is blocked, and after the last one it stays blocked until tomorrow."
+    },
+    "hours": {
+      "name": "Block at certain hours",
+      "text": "Every night, for example. It works by itself.",
+      "outside": "Outside these hours: apps open",
+      "inside": "During these hours: apps blocked",
+      "from": "10:00 PM",
+      "to": "8:00 AM",
+      "picture": "A day in which your apps are blocked from 10:00 PM to 8:00 AM and open the rest of the time."
+    },
+    "focus": {
+      "name": "Block during a Focus",
+      "text": "While Work or another Focus of your iPhone is on.",
+      "none": "No Focus is on: apps open",
+      "atWork": "Work is on: apps blocked",
+      "asleep": "Sleep is on: apps open",
+      "work": "Work",
+      "sleep": "Sleep",
+      "workHours": "9:00 to 5:00",
+      "sleepHours": "10:00 to 7:00",
+      "picture": "A day with two Focuses. Work, from 9:00 AM to 5:00 PM, is linked and blocks your apps. Sleep is not linked, so your apps stay open."
+    }
+  },
   "hours": {
     "title": "Don’t let\nsunrise catch\nyou scrolling.",
     "text": "Your apps close at the hour and on the days you choose. Drag the locks. With a Focus too, either one is enough.",

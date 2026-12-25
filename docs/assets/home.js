@@ -232,6 +232,10 @@ if (tab < 2) app.face(["today", "profiles"][tab]);
 if (!still.matches) once(phone, 0.6, () => setTimeout(() => { if (!touched) app.focus(true); }, 900));
 }
 {
+const row = $(".ways-row");
+if (row) new ResizeObserver(() => { row.scrollWidth > row.clientWidth + 1 ? row.setAttribute("tabindex", "0") : row.removeAttribute("tabindex"); }).observe(row);
+}
+{
 const phone = $("#ask-phone"), step = $(".ask-step"), text = words.ask;
 const home = $(".ask-home", phone), TEN_MINUTES = 8000, MOST = 6;
 let used = 3, name = text.apps[0], timers = [];

@@ -21,7 +21,7 @@
   display: block;
 }
 /* What somebody stopped, what is far away and what is covered stands still. */
-:is([data-paused],.is-far,.is-late,.is-covered) :is(.wave,.cloud,.stars,.cue svg,.setup-phone *) {
+:is([data-paused],.is-far,.is-late,.is-covered) :is(.wave,.cloud,.stars,.cue svg,.setup-phone *,.way-room *) {
   animation-play-state: paused!important;
 }
 @media (prefers-reduced-motion: reduce) {

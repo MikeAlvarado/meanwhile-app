@@ -1,0 +1,465 @@
+/* Three days that go by, one for each way of blocking. --u is one point of a card that is 338 wide, as in the app. What moves, and
+   when, comes from ways.py. */
+.ways .display {
+  text-align: center;
+}
+.ways-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 2.2rem);
+  width: min(100%, 84rem, calc(var(--room) * 1.9));
+  margin-top: clamp(1.1rem, 4svh, 2.8rem);
+}
+.way {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.way-card {
+  flex: 1;
+  display: flex;
+  container-type: inline-size;
+  border-radius: 1.6rem;
+  overflow: hidden;
+  background: #fff;
+  color: var(--black);
+  box-shadow: 0 24px 60px -24px rgb(14 8 70/.6);
+}
+.way-room {
+  --u: calc(100cqw / 338);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font: 500 calc(15 * var(--u))/1.25 var(--system);
+  text-align: left;
+}
+.way h3 {
+  margin-top: .8em;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.middle .way>p {
+  max-width: none;
+  margin-top: .25em;
+  font-size: clamp(.95rem, 1.2vw, 1.1rem);
+}
+.way .symbol, .way-dot svg {
+  width: 1em;
+  height: 1em;
+}
+.way-room i {
+  display: block;
+}
+/* The sky. */
+.way-sky {
+  position: relative;
+  flex: none;
+  height: calc(76 * var(--u));
+  overflow: hidden;
+  background: linear-gradient(#A9DCFF 10%, #E6F6FF 60%);
+}
+.way-warm, .way-violet, .way-night, .way-clouds {
+  position: absolute;
+  inset: 0;
+}
+.way-warm {
+  background: linear-gradient(#FFD9C2 10%, #FFF3D9 60%);
+}
+.way-violet {
+  background: linear-gradient(rgb(154 69 230/.6), rgb(255 92 122/.6) 90%);
+}
+.way-night {
+  background: linear-gradient(var(--night) 10%, var(--dusk) 60%);
+}
+/* An arm as long as the way of the sun is round, so equal times are equal ways. */
+.way-arm {
+  position: absolute;
+  left: 50%;
+  top: calc(25.84 * var(--u));
+  width: 0;
+  height: calc(218.92 * var(--u));
+  transform-origin: 50% 100%;
+}
+.way-disc {
+  position: absolute;
+  inset: calc(-16 * var(--u));
+  bottom: auto;
+  height: calc(32 * var(--u));
+}
+.way-disc b, .way-disc i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.way-disc i {
+  inset: calc(-16 * var(--u));
+  background: radial-gradient(rgb(255 208 53/.45) 40%, rgb(255 208 53/.16) 55%, rgb(255 208 53/0) 70%);
+}
+.way-disc.is-moon b {
+  background: radial-gradient(circle at 34% 50%, var(--cream) 62%, #D9D4C6 63%);
+}
+.way-disc.is-moon i {
+  background: radial-gradient(rgb(244 239 220/.45) 40%, rgb(244 239 220/.16) 55%, rgb(244 239 220/0) 70%);
+}
+.way-clouds i {
+  position: absolute;
+  left: 0;
+  top: 27%;
+  width: calc(45 * var(--u));
+  opacity: .85;
+  transform: translateX(calc(50 * var(--u)));
+  animation: way-drift 180s linear -40s infinite;
+}
+.way-clouds i+i {
+  top: 42%;
+  transform: translateX(calc(240 * var(--u)));
+  width: calc(36 * var(--u));
+  animation-delay: -130s;
+}
+@keyframes way-drift {
+  from {
+    transform: translateX(calc(-46 * var(--u)));
+  }
+  to {
+    transform: translateX(calc(340 * var(--u)));
+  }
+}
+.way-wave {
+  position: absolute;
+  left: 0;
+  top: calc((53 + 6 * var(--k)) * var(--u));
+  width: 400%;
+  height: calc(12 * var(--u));
+  animation: sea var(--t) linear infinite;
+}
+.way-wave svg {
+  width: 100%;
+  height: 100%;
+}
+.way-wave path {
+  fill: currentColor;
+}
+.way-wave::after {
+  content: "";
+  position: absolute;
+  inset: 98% 0 auto;
+  height: calc(20 * var(--u));
+  background: currentColor;
+}
+/* What happens now, and the picture of it. */
+.way-inside {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(14 * var(--u)) calc(16 * var(--u));
+}
+.middle .way-now {
+  position: relative;
+  max-width: none;
+  height: 1.25em;
+  margin: 0 0 calc(14 * var(--u));
+  font-size: inherit;
+  font-weight: 650;
+}
+.way-now span {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+}
+.way-room small {
+  color: var(--gray);
+  font-size: calc(12.5 * var(--u));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Six circles on a line. In full color an open waits, pale it is on, and gray it is used. */
+.way-day {
+  position: relative;
+}
+.way-line {
+  position: absolute;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  top: calc(23.5 * var(--u));
+  height: calc(3 * var(--u));
+  border-radius: 9px;
+  background: #E2E2E4;
+}
+.way-line b {
+  display: block;
+  height: calc(3 * var(--u));
+  background: #7E7D81;
+  transform-origin: 0 50%;
+}
+.way-dots {
+  position: relative;
+  display: flex;
+}
+.way-dots li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  padding-top: calc(6 * var(--u));
+}
+.way-ring {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(50 * var(--u));
+  height: calc(50 * var(--u));
+  margin-left: calc(-25 * var(--u));
+}
+.way-track, .way-time {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 4;
+}
+.way-track {
+  opacity: .12;
+}
+.way-time {
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+.way-dot, .way-dot i, .way-lock, .way-lock i, .way-apps>span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.way-dot {
+  position: relative;
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+  background: #FFC81F;
+  color: #3D2C00;
+  font-size: calc(19 * var(--u));
+}
+.way-dot i, .way-lock i {
+  position: absolute;
+  inset: 0;
+}
+.way-dot .is-open {
+  background: #FFF7DD;
+  color: #5F4300;
+}
+.way-dot .is-used {
+  background: #EFEFF0;
+  color: var(--gray);
+}
+/* The night on a bar, and the lock that goes along it. */
+.way-bar {
+  position: relative;
+  height: calc(50 * var(--u));
+  border-radius: calc(18 * var(--u));
+  background: #EFEFF0;
+}
+.way-bar>i {
+  position: absolute;
+  inset-block: 0;
+  background: #C9A6FF;
+}
+.way-go {
+  position: absolute;
+  left: 0;
+  top: calc(7 * var(--u));
+}
+.way-lock {
+  position: relative;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  margin-left: calc(-18 * var(--u));
+  background: #fff;
+  font-size: calc(19 * var(--u));
+  box-shadow: 0 2px 6px rgb(0 0 0/.24);
+}
+.way-lock i {
+  background: #2A0D5E;
+  color: #C9A6FF;
+}
+.way-hours {
+  position: relative;
+  height: calc(16 * var(--u));
+  margin-top: calc(6 * var(--u));
+}
+.way-hours small {
+  position: absolute;
+  translate: -50% 0;
+}
+/* Two Focuses, and the one that is linked. */
+.way-link {
+  display: flex;
+  align-items: center;
+}
+.way-focuses {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: calc(10 * var(--u));
+}
+.way-focus {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  height: calc(54 * var(--u));
+  padding: calc(9 * var(--u));
+  border-radius: 99px;
+  background: #F3F3F4;
+  overflow: hidden;
+}
+.way-focus>i {
+  position: absolute;
+  inset: 0;
+  background: var(--on);
+}
+.way-focus.is-work {
+  --on: #C9EEF1;
+  --icon: #40C7D1;
+}
+.way-focus.is-sleep {
+  --on: #CCF1EB;
+  --icon: #4DCCB3;
+}
+.way-focus>span {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  border-radius: 50%;
+  background: #E3E3E5;
+  color: var(--gray);
+  font-size: calc(19 * var(--u));
+  overflow: hidden;
+}
+.way-focus span i {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--icon);
+  color: #10302F;
+}
+.middle .way-focus p {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.15;
+}
+.way-focus b {
+  display: block;
+  font-weight: 650;
+}
+.way-chain {
+  position: relative;
+  align-self: flex-start;
+  width: calc(34 * var(--u));
+  height: calc(54 * var(--u));
+}
+.way-chain>i {
+  position: absolute;
+  inset: 0;
+}
+.way-chain::before, .way-chain>i::before {
+  content: "";
+  position: absolute;
+  inset: calc(25.5 * var(--u)) 0 auto;
+  height: calc(3 * var(--u));
+  background: #DADADB;
+}
+.way-chain>i::before {
+  background: var(--blue);
+}
+.way-chain span {
+  position: absolute;
+  left: calc(6 * var(--u));
+  top: calc(16 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gray);
+  font-size: calc(13 * var(--u));
+  box-shadow: inset 0 0 0 calc(2 * var(--u)) #DADADB;
+}
+.way-chain i span {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: none;
+}
+.way-apps {
+  position: relative;
+  padding: calc(12 * var(--u));
+  border-radius: calc(26 * var(--u));
+  background: #EFEFF0;
+}
+.way-apps>div {
+  display: grid;
+  grid-template-columns: repeat(2, calc(38 * var(--u)));
+  gap: calc(9 * var(--u));
+}
+.way-apps .app-icon {
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+}
+.way-apps>span {
+  position: absolute;
+  inset: 0;
+  width: calc(46 * var(--u));
+  height: calc(46 * var(--u));
+  margin: auto;
+  background: var(--blue);
+  color: #fff;
+  font-size: calc(24 * var(--u));
+  box-shadow: 0 2px 8px rgb(0 0 0/.24);
+}
+/* On a phone they are in a row that goes to the side, and the next one shows that there is more. */
+@media (max-width: 820px) {
+  .ways-row {
+    --card: min(80vw, 22rem, calc(var(--room) * .62));
+    display: flex;
+    gap: .9rem;
+    width: 100vw;
+    padding: 0 calc((100vw - var(--card)) / 2) 2rem;
+    margin-block: clamp(.9rem, 3svh, 1.8rem) -2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .ways-row::-webkit-scrollbar {
+    display: none;
+  }
+  .ways-row:focus-visible {
+    outline-offset: -4px;
+    box-shadow: none;
+    outline-color: #fff;
+  }
+  .way {
+    flex: none;
+    width: var(--card);
+    scroll-snap-align: center;
+  }
+}
+@media (max-height: 480px) {
+  .middle .way>p {
+    display: none;
+  }
+}

@@ -17,6 +17,9 @@ the support page and the accessibility page of the app:
 
 No framework, no packages, no trackers and nothing from other sites. The font is Mona Sans, under the license next to it.
 
+The three ways of blocking are the pictures of the tutorial of the app. `components/ways.py` has their times and writes
+what moves, so a change in the app is a change of a number there.
+
 The first screen follows the scroll with `animation-timeline`, and a few lines of `scene.js` do the same where a browser
 does not have it. The iPhones are made of the pieces of the app, and only move and fade them. One button stops
 everything that moves by itself, and with Reduce Motion nothing moves at all. The shapes of the icons of other apps come

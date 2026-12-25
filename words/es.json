@@ -62,6 +62,50 @@
     "opens": "10 aperturas al día de 10 minutos",
     "atMost": "Máximo 1 hora al día"
   },
+  "ways": {
+    "title": "Tres formas\nde bloquear.",
+    "text": "Usa una, o las tres juntas.",
+    "label": "Tres formas de bloquear",
+    "opens": {
+      "name": "Limitar aperturas",
+      "text": "Unas veces al día, unos minutos cada vez.",
+      "closed": "La app está bloqueada",
+      "open": "Apertura {n} de 6",
+      "leaves": "Apertura 4: sales, y el tiempo sigue",
+      "spent": "Ya no quedan hasta mañana",
+      "again": "Nuevo día, y otra vez 6",
+      "times": [
+        "8:30",
+        "11:00",
+        "2:00",
+        "5:00",
+        "7:30",
+        "9:30"
+      ],
+      "picture": "Un día con 6 aperturas de 10 minutos, de las 8:30 a.m. a las 9:30 p.m. Entre una y otra la app está bloqueada, y después de la última sigue bloqueada hasta mañana."
+    },
+    "hours": {
+      "name": "Bloquear a ciertas horas",
+      "text": "Todas las noches, por ejemplo. Funciona solo.",
+      "outside": "Fuera de tu horario: apps abiertas",
+      "inside": "En tu horario: apps bloqueadas",
+      "from": "10:00 p.m.",
+      "to": "8:00 a.m.",
+      "picture": "Un día en el que tus apps están bloqueadas de las 10:00 p.m. a las 8:00 a.m., y abiertas el resto del tiempo."
+    },
+    "focus": {
+      "name": "Bloquear durante un Enfoque",
+      "text": "Mientras esté activado Trabajo u otro Enfoque de tu iPhone.",
+      "none": "Sin Enfoque: apps abiertas",
+      "atWork": "Con Trabajo: apps bloqueadas",
+      "asleep": "Con Sueño: apps abiertas",
+      "work": "Trabajo",
+      "sleep": "Sueño",
+      "workHours": "9:00 a 5:00",
+      "sleepHours": "10:00 a 7:00",
+      "picture": "Un día con dos Enfoques. Trabajo, de las 9:00 a.m. a las 5:00 p.m., está vinculado y bloquea tus apps. Sueño no está vinculado, así que tus apps siguen abiertas."
+    }
+  },
   "hours": {
     "title": "Que no te\namanezca en\nel celular.",
     "text": "Tus apps se cierran a la hora y los días que elijas. Arrastra los candados. Si también usas un Enfoque, basta con uno de los dos.",
