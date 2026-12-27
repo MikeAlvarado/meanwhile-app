@@ -265,7 +265,7 @@ const last = used > 3 ? text.now : text.before;
 shield(fill(text.use, { n: 20 - used }), fill(text.opened, { k: used, m: last }), [[text.notNow, leave], [text.want, sure]], "ask");
 }
 function sure() {
-shield(fill(text.one, { n: 20 - used }), fill(text.cost, { l: 20 - used - 1 }), [[text.notNow, leave], [text.go, open]], "sure");
+shield(fill(text.one, { l: 20 - used - 1 }), text.cost, [[text.notNow, leave], [text.go, open]], "sure");
 }
 function open() {
 used += 1;
